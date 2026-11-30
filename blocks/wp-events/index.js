@@ -112,6 +112,8 @@ registerBlockType( 'wpea-block/wp-events', {
 								{ label: 'Style 2', value: 'style2' },
 								{ label: 'Style 3', value: 'style3' },
 								{ label: 'Style 4', value: 'style4' },
+								{ label: 'Style 5', value: 'style5' },
+								{ label: 'Style 6', value: 'style6' },
 							] }
 							onChange={ ( value ) => setAttributes( { layout: value } ) }
 						/>

@@ -24,9 +24,10 @@ if( is_object( $wpea_meetup_meetup_authorized_user ) ){
 }
 
 ?>
-<div class="wpea-card" style="margin-top:20px;" >
-	<div class="wpea-app" >
-		<div class="wpea-tabs" >
+<div class="wpea-settings-page-wrap" style="margin-top:20px;" >
+	<div class="wpea-settings-tabs-card">
+		<div class="wpea-app" >
+			<div class="wpea-tabs" >
 			<div class="tabs-scroller">
 				<div class="var-tabs var-tabs--item-horizontal var-tabs--layout-horizontal-padding">
 					<div class="var-tabs__tab-wrap var-tabs--layout-horizontal aggregator-setting-tags">
@@ -63,11 +64,17 @@ if( is_object( $wpea_meetup_meetup_authorized_user ) ){
 			</div>
 		</div>
 	</div>
+	</div>
     
     <form method="post" id="wpea_setting_form">
         <!-- Eventbrite Tab Section -->
         <div id="eventbritesetting" class="wpea-setting-tab-content">
             <div class="wpea-card" >
+                <div class="header">
+                    <div class="text">
+                        <div class="header-title"><?php esc_html_e( 'Eventbrite Settings', 'wp-event-aggregator' ); ?></div>
+                    </div>
+                </div>
                 <div class="wpea-content wpea_source_import" >
 
                     <div class="wpea-inner-main-section wpea-new-feature" >
@@ -82,7 +89,10 @@ if( is_object( $wpea_meetup_meetup_authorized_user ) ){
                             <?php
                                 $wpea_using_standard_api = isset( $wpea_eventbrite_options['using_standard_api'] ) ? $wpea_eventbrite_options['using_standard_api'] : 'no';
                             ?>
-                            <input type="checkbox" name="eventbrite[using_standard_api]" value="yes" <?php if( $wpea_using_standard_api == 'yes' ) { echo 'checked="checked"'; } ?> />
+                            <label class="wpea-switch">
+                                <input type="checkbox" name="eventbrite[using_standard_api]" value="yes" <?php if( $wpea_using_standard_api == 'yes' ) { echo 'checked="checked"'; } ?> />
+                                <span class="wpea-slider"></span>
+                            </label>
                             <span class="wpea_small">
                                 <strong><?php esc_attr_e( 'Using "Import Event With Standard API" lets you fetch events directly. No Eventbrite private token is required.', 'wp-event-aggregator' ); ?></strong>
                             </span>
@@ -123,7 +133,10 @@ if( is_object( $wpea_meetup_meetup_authorized_user ) ){
                                 $wpea_enable_ticket_sec = isset( $wpea_eventbrite_options['enable_ticket_sec'] ) ? $wpea_eventbrite_options['enable_ticket_sec'] : 'no';
                                 $wpea_ticket_model = isset( $wpea_eventbrite_options['ticket_model'] ) ? $wpea_eventbrite_options['ticket_model'] : '0';
                                 ?>
-                                <input type="checkbox" class="enable_ticket_sec" name="eventbrite[enable_ticket_sec]" value="yes" <?php if ( $wpea_enable_ticket_sec == 'yes' ) { echo 'checked="checked"'; } ?> />
+                                <label class="wpea-switch">
+                                    <input type="checkbox" class="enable_ticket_sec" name="eventbrite[enable_ticket_sec]" value="yes" <?php if ( $wpea_enable_ticket_sec == 'yes' ) { echo 'checked="checked"'; } ?> />
+                                    <span class="wpea-slider"></span>
+                                </label>
                                 <span>
                                     <?php esc_attr_e( 'Check to display ticket option after event.', 'wp-event-aggregator' ); ?>
                                 </span>
@@ -149,7 +162,10 @@ if( is_object( $wpea_meetup_meetup_authorized_user ) ){
                             <?php 
                                 $wpea_update_eventbrite_events = isset( $wpea_eventbrite_options['update_events'] ) ? $wpea_eventbrite_options['update_events'] : 'no';
                             ?>
-                            <input type="checkbox" name="eventbrite[update_events]" value="yes" <?php if( $wpea_update_eventbrite_events == 'yes' ) { echo 'checked="checked"'; } ?> />
+                            <label class="wpea-switch">
+                                <input type="checkbox" name="eventbrite[update_events]" value="yes" <?php if( $wpea_update_eventbrite_events == 'yes' ) { echo 'checked="checked"'; } ?> />
+                                <span class="wpea-slider"></span>
+                            </label>
                             <span class="wpea_small">
                                 <?php esc_attr_e( 'Check to updates existing events.', 'wp-event-aggregator' ); ?>
                                 <?php printf( "( <em>%s</em> )", esc_attr__( 'Not Recommend', 'wp-event-aggregator' ) ); ?>
@@ -165,7 +181,10 @@ if( is_object( $wpea_meetup_meetup_authorized_user ) ){
                             <?php
                             $wpea_eventbritre_category = isset( $wpea_eventbrite_options['eventbritre_category'] ) ? $wpea_eventbrite_options['eventbritre_category'] : 'no';
                             ?>
-                            <input type="checkbox" name="eventbrite[eventbritre_category]" value="yes" <?php if ( $wpea_eventbritre_category == 'yes' ) { echo 'checked="checked"'; } ?> />
+                            <label class="wpea-switch">
+                                <input type="checkbox" name="eventbrite[eventbritre_category]" value="yes" <?php if ( $wpea_eventbritre_category == 'yes' ) { echo 'checked="checked"'; } ?> />
+                                <span class="wpea-slider"></span>
+                            </label>
                             <span class="wpea_small">
                                 <?php esc_html_e( 'Enable this option to automatically import Eventbrite categories and assign them in events.', 'wp-event-aggregator' ); ?>
                             </span>
@@ -180,7 +199,10 @@ if( is_object( $wpea_meetup_meetup_authorized_user ) ){
                             <?php
                             $wpea_eventbritre_tags = isset( $wpea_eventbrite_options['eventbritre_tags'] ) ? $wpea_eventbrite_options['eventbritre_tags'] : 'no';
                             ?>
-                            <input type="checkbox" name="eventbrite[eventbritre_tags]" value="yes" <?php if ( $wpea_eventbritre_tags == 'yes' ) { echo 'checked="checked"'; } ?> />
+                            <label class="wpea-switch">
+                                <input type="checkbox" name="eventbrite[eventbritre_tags]" value="yes" <?php if ( $wpea_eventbritre_tags == 'yes' ) { echo 'checked="checked"'; } ?> />
+                                <span class="wpea-slider"></span>
+                            </label>
                             <span class="wpea_small">
                                 <?php esc_html_e( 'Enable this option to automatically import Eventbrite tags and assign them in events.', 'wp-event-aggregator' ); ?>
                             </span>
@@ -201,7 +223,10 @@ if( is_object( $wpea_meetup_meetup_authorized_user ) ){
                             <?php 
                                 $wpea_private_eventbrite_events = isset( $wpea_eventbrite_options['private_events'] ) ? $wpea_eventbrite_options['private_events'] : 'no';
                             ?>
-                            <input type="checkbox" <?php if ( $wpea_private_events == 'yes' ) { echo 'checked="checked"'; } if ( $wpea_disable_section ) { echo 'disabled="disabled"'; }  ?>  name="eventbrite[private_events]" value="yes" <?php if( $wpea_private_eventbrite_events == 'yes' ) { echo 'checked="checked"'; } ?> />
+                            <label class="wpea-switch">
+                                <input type="checkbox" <?php if ( $wpea_private_events == 'yes' ) { echo 'checked="checked"'; } if ( $wpea_disable_section ) { echo 'disabled="disabled"'; }  ?>  name="eventbrite[private_events]" value="yes" <?php if( $wpea_private_eventbrite_events == 'yes' ) { echo 'checked="checked"'; } ?> />
+                                <span class="wpea-slider"></span>
+                            </label>
                             <span class="wpea_small">
                                 <?php esc_attr_e( 'Tick to import Private events, Untick to not import private event.', 'wp-event-aggregator' ); ?>
                                 <?php printf( "( <em>%s</em> )", esc_attr__( 'Not Recommend', 'wp-event-aggregator' ) ); ?>
@@ -223,7 +248,10 @@ if( is_object( $wpea_meetup_meetup_authorized_user ) ){
                             <?php
                                 $wpea_small_thumbnail = isset( $wpea_eventbrite_options['small_thumbnail'] ) ? $wpea_eventbrite_options['small_thumbnail'] : 'no';
                             ?>
-                            <input type="checkbox" name="eventbrite[small_thumbnail]" value="yes" <?php if ( $wpea_small_thumbnail == 'yes' ) { echo 'checked="checked"'; } ?> />
+                            <label class="wpea-switch">
+                                <input type="checkbox" name="eventbrite[small_thumbnail]" value="yes" <?php if ( $wpea_small_thumbnail == 'yes' ) { echo 'checked="checked"'; } ?> />
+                                <span class="wpea-slider"></span>
+                            </label>
                             <span class="wpea_small">
                                 <?php esc_attr_e( 'You can import small thumbnails of events into an event by enabling this option.', 'wp-event-aggregator' ); ?>
                             </span>
@@ -239,7 +267,10 @@ if( is_object( $wpea_meetup_meetup_authorized_user ) ){
                             <?php
                                 $wpea_import_sc = isset( $wpea_eventbrite_options['import_structured_content'] ) ? $wpea_eventbrite_options['import_structured_content'] : 'no';
                             ?>
-                            <input type="checkbox" name="eventbrite[import_structured_content]" value="yes" <?php if ( $wpea_import_sc == 'yes' ) { echo 'checked="checked"'; } ?> />
+                            <label class="wpea-switch">
+                                <input type="checkbox" name="eventbrite[import_structured_content]" value="yes" <?php if ( $wpea_import_sc == 'yes' ) { echo 'checked="checked"'; } ?> />
+                                <span class="wpea-slider"></span>
+                            </label>
                             <span class="wpea_small">
                                 <?php esc_attr_e( 'Enable this option to import structured content (like FAQ, Video, Image gallery, Agenda, etc.) from Eventbrite.', 'wp-event-aggregator' ); ?>
                             </span>
@@ -255,7 +286,10 @@ if( is_object( $wpea_meetup_meetup_authorized_user ) ){
                             <?php
                                 $wpea_import_promo_codes = isset( $wpea_eventbrite_options['import_promo_codes'] ) ? $wpea_eventbrite_options['import_promo_codes'] : 'no';
                             ?>
-                            <input type="checkbox" name="eventbrite[import_promo_codes]" value="yes" <?php if ( $wpea_import_promo_codes == 'yes' ) { echo 'checked="checked"'; } ?> />
+                            <label class="wpea-switch">
+                                <input type="checkbox" name="eventbrite[import_promo_codes]" value="yes" <?php if ( $wpea_import_promo_codes == 'yes' ) { echo 'checked="checked"'; } ?> />
+                                <span class="wpea-slider"></span>
+                            </label>
                             <span class="wpea_small">
                                 <?php esc_attr_e( 'Enable this option to import promo/discount codes from Eventbrite. This will make an additional API call per event.', 'wp-event-aggregator' ); ?>
                             </span>
@@ -272,18 +306,22 @@ if( is_object( $wpea_meetup_meetup_authorized_user ) ){
                                 $wpea_live_sold_out_check = isset( $wpea_eventbrite_options['live_sold_out_check'] ) ? $wpea_eventbrite_options['live_sold_out_check'] : 'no';
                                 $wpea_live_sold_out_duration = isset( $wpea_eventbrite_options['live_sold_out_duration'] ) ? $wpea_eventbrite_options['live_sold_out_duration'] : '30';
                             ?>
-                            <input type="checkbox" name="eventbrite[live_sold_out_check]" value="yes" <?php if ( $wpea_live_sold_out_check == 'yes' ) { echo 'checked="checked"'; } ?> />
+                            <label class="wpea-switch">
+                                <input type="checkbox" name="eventbrite[live_sold_out_check]" value="yes" <?php if ( $wpea_live_sold_out_check == 'yes' ) { echo 'checked="checked"'; } ?> />
+                                <span class="wpea-slider"></span>
+                            </label>
                             <span class="wpea_small">
                                 <?php esc_attr_e( 'Enable real-time background checking for sold-out tickets when events are viewed.', 'wp-event-aggregator' ); ?>
                             </span>
-                            <br/><br/>
-                            <label style="font-weight: 600; font-size: 13px;">
-                                <?php esc_attr_e( 'Cache Duration (minutes):', 'wp-event-aggregator' ); ?>
-                                <input type="number" name="eventbrite[live_sold_out_duration]" min="1" max="1440" style="width: 80px; margin-left: 8px;" value="<?php echo esc_attr( $wpea_live_sold_out_duration ); ?>" />
-                            </label>
-                            <span class="wpea_small" style="display:block; margin-top:4px;">
-                                <?php esc_attr_e( 'How long to cache sold-out status before checking Eventbrite API again (default 30 mins).', 'wp-event-aggregator' ); ?>
-                            </span>
+                            <div style="margin-top: 10px;">
+                                <label style="font-weight: 600; font-size: 13px;">
+                                    <?php esc_attr_e( 'Cache Duration (minutes):', 'wp-event-aggregator' ); ?>
+                                    <input type="number" name="eventbrite[live_sold_out_duration]" min="1" max="1440" style="width: 80px; margin-left: 8px;" value="<?php echo esc_attr( $wpea_live_sold_out_duration ); ?>" />
+                                </label>
+                                <span class="wpea_small" style="display:block; margin-top:4px;">
+                                    <?php esc_attr_e( 'How long to cache sold-out status before checking Eventbrite API again (default 30 mins).', 'wp-event-aggregator' ); ?>
+                                </span>
+                            </div>
                         </div>
                     </div>
                     
@@ -297,11 +335,17 @@ if( is_object( $wpea_meetup_meetup_authorized_user ) ){
                                 if( wpea_is_pro() ){
                                     $wpea_advanced_esync = isset( $wpea_eventbrite_options['advanced_sync'] ) ? $wpea_eventbrite_options['advanced_sync'] : 'no';
                                     ?>
-                                    <input type="checkbox" name="eventbrite[advanced_sync]" value="yes" <?php if( $wpea_advanced_esync == 'yes' ) { echo 'checked="checked"'; } ?> />
+                                    <label class="wpea-switch">
+                                        <input type="checkbox" name="eventbrite[advanced_sync]" value="yes" <?php if( $wpea_advanced_esync == 'yes' ) { echo 'checked="checked"'; } ?> />
+                                        <span class="wpea-slider"></span>
+                                    </label>
                                     <?php
                                 }else{
                                     ?>
-                                    <input type="checkbox" name="" disabled="disabled" />
+                                    <label class="wpea-switch">
+                                        <input type="checkbox" name="" disabled="disabled" />
+                                        <span class="wpea-slider"></span>
+                                    </label>
                                     <?php
                                 }
                             ?>
@@ -325,32 +369,12 @@ if( is_object( $wpea_meetup_meetup_authorized_user ) ){
         <!-- Meetup Tab Section -->
         <div id="meetupsetting" class="wpea-setting-tab-content">
             <div class="wpea-card" >
-                <div class="wpea-content wpea_source_import" >
-                    
-                    <!-- Meetup Notice Section -->
-                    <div class="widefat wpea_settings_notice">
-                        <?php
-                            printf(
-                                /* translators: 1: Note label, 2: Message, 3: Link text, 4: Additional info */
-                                '<b>%1$s</b> %2$s <b><a href="https://www.meetup.com/api/oauth/list/" target="_blank">%3$s</a></b> %4$s',
-                                esc_html__( 'Note:', 'wp-event-aggregator' ),
-                                esc_html__( 'You have to create a Meetup OAuth Consumer before filling the following details.', 'wp-event-aggregator' ),
-                                esc_html__( 'Click here', 'wp-event-aggregator' ),
-                                esc_html__( 'to create new OAuth Consumer.', 'wp-event-aggregator' )
-                            );
-                        ?>
-                        <br/>
-                        <?php esc_attr_e( 'For detailed step by step instructions ', 'wp-event-aggregator' ); ?>
-                        <strong><a href="http://docs.xylusthemes.com/docs/import-meetup-events/creating-oauth-consumer/" target="_blank"><?php esc_attr_e( 'Click here', 'wp-event-aggregator' ); ?></a></strong>.
-                        <br/>
-                        <?php echo  '<strong>' . esc_attr__( 'Set the Application Website as : ', 'wp-event-aggregator' ). '</strong>'; ?>
-                        <span style="color: green;"><?php echo esc_url( get_site_url() ); ?></span>
-                        <span class="dashicons dashicons-admin-page wpea-btn-copy-shortcode wpea_link_cp" data-value='<?php echo esc_url( get_site_url() ); ?>' ></span>
-                        <br/>
-                        <?php echo  '<strong>' . esc_attr__( 'Set Redirect URI : ', 'wp-event-aggregator' ). '</strong>'; ?>
-                        <span style="color: green;"><?php echo esc_url( admin_url( 'admin-post.php?action=wepa_meetup_authorize_callback' ) ); ?></span>
-                        <span class="dashicons dashicons-admin-page wpea-btn-copy-shortcode wpea_link_cp" data-value='<?php echo esc_url( admin_url( 'admin-post.php?action=wepa_meetup_authorize_callback' ) ); ?>' ></span>
+                <div class="header">
+                    <div class="text">
+                        <div class="header-title"><?php esc_html_e( 'Meetup Settings', 'wp-event-aggregator' ); ?></div>
                     </div>
+                </div>
+                <div class="wpea-content wpea_source_import" >
 
                     <!-- Connect Meetup App Section -->
                     <?php
@@ -411,7 +435,10 @@ if( is_object( $wpea_meetup_meetup_authorized_user ) ){
                             <?php
                                 $wpea_using_public_api = isset( $wpea_meetup_options['using_public_api'] ) ? $wpea_meetup_options['using_public_api'] : 'no';
                             ?>
-                            <input type="checkbox" name="meetup[using_public_api]" value="yes" <?php if( $wpea_using_public_api == 'yes' ) { echo 'checked="checked"'; } ?> />
+                            <label class="wpea-switch">
+                                <input type="checkbox" name="meetup[using_public_api]" value="yes" <?php if( $wpea_using_public_api == 'yes' ) { echo 'checked="checked"'; } ?> />
+                                <span class="wpea-slider"></span>
+                            </label>
                             <span class="wpea_small">
                                 <strong><?php esc_attr_e( 'Using "Import Event With Meetup API Key (No Auth Required)" lets you fetch events directly. No Key or authorization needed.', 'wp-event-aggregator' ); ?></strong>
                             </span>
@@ -422,6 +449,31 @@ if( is_object( $wpea_meetup_meetup_authorized_user ) ){
                         <div class="meetup_or_keyandsecrate">
                             <span class="wpea-title-text" ><?php esc_attr_e( '- OR -', 'wp-event-aggregator' ); ?></span>
                         </div>
+                    </div>
+
+                    <!-- Meetup Notice Section -->
+                    <div class="widefat wpea_settings_notice">
+                        <?php
+                            printf(
+                                /* translators: 1: Note label, 2: Message, 3: Link text, 4: Additional info */
+                                '<b>%1$s</b> %2$s <b><a href="https://www.meetup.com/api/oauth/list/" target="_blank">%3$s</a></b> %4$s',
+                                esc_html__( 'Note:', 'wp-event-aggregator' ),
+                                esc_html__( 'You have to create a Meetup OAuth Consumer before filling the following details.', 'wp-event-aggregator' ),
+                                esc_html__( 'Click here', 'wp-event-aggregator' ),
+                                esc_html__( 'to create new OAuth Consumer.', 'wp-event-aggregator' )
+                            );
+                        ?>
+                        <br/>
+                        <?php esc_attr_e( 'For detailed step by step instructions ', 'wp-event-aggregator' ); ?>
+                        <strong><a href="http://docs.xylusthemes.com/docs/import-meetup-events/creating-oauth-consumer/" target="_blank"><?php esc_attr_e( 'Click here', 'wp-event-aggregator' ); ?></a></strong>.
+                        <br/>
+                        <?php echo  '<strong>' . esc_attr__( 'Set the Application Website as : ', 'wp-event-aggregator' ). '</strong>'; ?>
+                        <span style="color: green;"><?php echo esc_url( get_site_url() ); ?></span>
+                        <span class="dashicons dashicons-admin-page wpea-btn-copy-shortcode wpea_link_cp" data-value='<?php echo esc_url( get_site_url() ); ?>' ></span>
+                        <br/>
+                        <?php echo  '<strong>' . esc_attr__( 'Set Redirect URI : ', 'wp-event-aggregator' ). '</strong>'; ?>
+                        <span style="color: green;"><?php echo esc_url( admin_url( 'admin-post.php?action=wepa_meetup_authorize_callback' ) ); ?></span>
+                        <span class="dashicons dashicons-admin-page wpea-btn-copy-shortcode wpea_link_cp" data-value='<?php echo esc_url( admin_url( 'admin-post.php?action=wepa_meetup_authorize_callback' ) ); ?>' ></span>
                     </div>
 
                     <!-- Meetup OAuth Key Section -->
@@ -479,7 +531,10 @@ if( is_object( $wpea_meetup_meetup_authorized_user ) ){
                             <?php 
                                 $wpea_update_meetup_events = isset( $wpea_meetup_options['update_events'] ) ? $wpea_meetup_options['update_events'] : 'no';
                             ?>
-                            <input type="checkbox" name="meetup[update_events]" value="yes" <?php if( $wpea_update_meetup_events == 'yes' ) { echo 'checked="checked"'; } ?> />
+                            <label class="wpea-switch">
+                                <input type="checkbox" name="meetup[update_events]" value="yes" <?php if( $wpea_update_meetup_events == 'yes' ) { echo 'checked="checked"'; } ?> />
+                                <span class="wpea-slider"></span>
+                            </label>
                             <span class="wpea_small">
                                 <?php esc_attr_e( 'Check to updates existing events.', 'wp-event-aggregator' ); ?>
                                 <?php printf( "( <em>%s</em> )", esc_attr__( 'Not Recommend', 'wp-event-aggregator' ) ); ?>
@@ -512,7 +567,10 @@ if( is_object( $wpea_meetup_meetup_authorized_user ) ){
                             <?php
                             $wpea_meetup_category = isset( $wpea_meetup_options['import_category'] ) ? $wpea_meetup_options['import_category'] : 'no';
                             ?>
-                            <input type="checkbox" name="meetup[import_category]" value="yes" <?php if ( $wpea_meetup_category == 'yes' ) { echo 'checked="checked"'; } ?> />
+                            <label class="wpea-switch">
+                                <input type="checkbox" name="meetup[import_category]" value="yes" <?php if ( $wpea_meetup_category == 'yes' ) { echo 'checked="checked"'; } ?> />
+                                <span class="wpea-slider"></span>
+                            </label>
                             <span class="wpea_small">
                                 <?php esc_html_e( 'Enable this option to automatically import Meetup categories and assign them to events.', 'wp-event-aggregator' ); ?>
                             </span>
@@ -528,60 +586,13 @@ if( is_object( $wpea_meetup_meetup_authorized_user ) ){
                             <?php
                             $wpea_meetup_tags = isset( $wpea_meetup_options['import_tags'] ) ? $wpea_meetup_options['import_tags'] : 'no';
                             ?>
-                            <input type="checkbox" name="meetup[import_tags]" value="yes" <?php if ( $wpea_meetup_tags == 'yes' ) { echo 'checked="checked"'; } ?> />
+                            <label class="wpea-switch">
+                                <input type="checkbox" name="meetup[import_tags]" value="yes" <?php if ( $wpea_meetup_tags == 'yes' ) { echo 'checked="checked"'; } ?> />
+                                <span class="wpea-slider"></span>
+                            </label>
                             <span class="wpea_small">
                                 <?php esc_html_e( 'Enable this option to automatically import Meetup event topics as tags and assign them to events.', 'wp-event-aggregator' ); ?>
                             </span>
-                        </div>
-                    </div>
-
-                    <!-- Import Reviews Section -->
-                    <div class="wpea-inner-main-section" >
-                        <div class="wpea-inner-section-1" >
-                            <span class="wpea-title-text" ><?php esc_attr_e( 'Import Event Reviews', 'wp-event-aggregator' ); ?></span>
-                        </div>
-                        <div class="wpea-inner-section-2">
-                            <?php
-                            $import_event_reviews = isset( $wpea_meetup_options['import_event_reviews'] ) ? $wpea_meetup_options['import_event_reviews'] : 'no';
-                            if ( wpea_is_pro() ) {
-                                ?>
-                                <input type="checkbox" name="meetup[import_event_reviews]" value="yes" <?php if ( $import_event_reviews == 'yes' ) { echo 'checked="checked"'; } ?> />
-                                <?php
-                            } else {
-                                ?>
-                                <input type="checkbox" name="" disabled="disabled" />
-                                <?php
-                            }
-                            ?>
-                            <span class="wpea_small">
-                                <?php esc_attr_e( 'Enable to fetch and store group reviews for imported Meetup events.', 'wp-event-aggregator' ); ?>
-                            </span>
-                            <?php do_action( 'wpea_render_pro_notice' ); ?>
-                        </div>
-                    </div>
-
-                    <!-- Display Reviews Section -->
-                    <div class="wpea-inner-main-section" >
-                        <div class="wpea-inner-section-1" >
-                            <span class="wpea-title-text" ><?php esc_attr_e( 'Display Event Reviews', 'wp-event-aggregator' ); ?></span>
-                        </div>
-                        <div class="wpea-inner-section-2">
-                            <?php
-                            $display_event_reviews = isset( $wpea_meetup_options['display_event_reviews'] ) ? $wpea_meetup_options['display_event_reviews'] : 'no';
-                            if ( wpea_is_pro() ) {
-                                ?>
-                                <input type="checkbox" name="meetup[display_event_reviews]" value="yes" <?php if ( $display_event_reviews == 'yes' ) { echo 'checked="checked"'; } ?> />
-                                <?php
-                            } else {
-                                ?>
-                                <input type="checkbox" name="" disabled="disabled" />
-                                <?php
-                            }
-                            ?>
-                            <span class="wpea_small">
-                                <?php esc_attr_e( 'Enable to display group rating and attendee reviews on single event pages.', 'wp-event-aggregator' ); ?>
-                            </span>
-                            <?php do_action( 'wpea_render_pro_notice' ); ?>
                         </div>
                     </div>
 
@@ -595,11 +606,17 @@ if( is_object( $wpea_meetup_meetup_authorized_user ) ){
                                 if( wpea_is_pro() ){
                                     $wpea_advanced_msync = isset( $wpea_meetup_options['advanced_sync'] ) ? $wpea_meetup_options['advanced_sync'] : 'no';
                                     ?>
-                                    <input type="checkbox" name="meetup[advanced_sync]" value="yes" <?php if( $wpea_advanced_msync == 'yes' ) { echo 'checked="checked"'; } ?> />
+                                    <label class="wpea-switch">
+                                        <input type="checkbox" name="meetup[advanced_sync]" value="yes" <?php if( $wpea_advanced_msync == 'yes' ) { echo 'checked="checked"'; } ?> />
+                                        <span class="wpea-slider"></span>
+                                    </label>
                                     <?php
                                 }else{
                                     ?>
-                                    <input type="checkbox" name="" disabled="disabled" />
+                                    <label class="wpea-switch">
+                                        <input type="checkbox" name="" disabled="disabled" />
+                                        <span class="wpea-slider"></span>
+                                    </label>
                                     <?php
                                 }
                             ?>
@@ -624,6 +641,11 @@ if( is_object( $wpea_meetup_meetup_authorized_user ) ){
         <!-- Facebook Tab Section -->
         <div id="facebooksetting" class="wpea-setting-tab-content">
             <div class="wpea-card" >
+                <div class="header">
+                    <div class="text">
+                        <div class="header-title"><?php esc_html_e( 'Facebook Settings', 'wp-event-aggregator' ); ?></div>
+                    </div>
+                </div>
                 <div class="wpea-content wpea_source_import" >
                     
                     <!-- Facebook Notice Section -->
@@ -750,7 +772,10 @@ if( is_object( $wpea_meetup_meetup_authorized_user ) ){
                                 <?php 
                                     $wpea_update_facebook_events = isset( $wpea_facebook_options['update_events'] ) ? $wpea_facebook_options['update_events'] : 'no';
                                 ?>
-                                <input type="checkbox" name="facebook[update_events]" value="yes" <?php if( $wpea_update_facebook_events == 'yes' ) { echo 'checked="checked"'; } ?> />
+                                <label class="wpea-switch">
+                                    <input type="checkbox" name="facebook[update_events]" value="yes" <?php if( $wpea_update_facebook_events == 'yes' ) { echo 'checked="checked"'; } ?> />
+                                    <span class="wpea-slider"></span>
+                                </label>
                                 <span class="wpea_small">
                                     <?php esc_attr_e( 'Check to updates existing events.', 'wp-event-aggregator' ); ?>
                                     <?php printf( "( <em>%s</em> )", esc_attr__( 'Not Recommend', 'wp-event-aggregator' ) ); ?>
@@ -766,7 +791,10 @@ if( is_object( $wpea_meetup_meetup_authorized_user ) ){
                                 <?php
                                 $wpea_import_fb_event_cats = isset( $wpea_facebook_options['import_fb_event_cats'] ) ? $wpea_facebook_options['import_fb_event_cats'] : 'no';
                                 ?>
-                                <input type="checkbox" id="import_fb_event_cats" name="facebook[import_fb_event_cats]" value="yes" <?php echo( ( 'yes' === $wpea_import_fb_event_cats ) ? 'checked="checked"' : '' ); ?> />
+                                <label class="wpea-switch">
+                                    <input type="checkbox" id="import_fb_event_cats" name="facebook[import_fb_event_cats]" value="yes" <?php echo( ( 'yes' === $wpea_import_fb_event_cats ) ? 'checked="checked"' : '' ); ?> />
+                                    <span class="wpea-slider"></span>
+                                </label>
                                 <span class="wpea_small">
                                     <?php esc_attr_e( 'Check to import the Facebook event category and assign it to events.', 'wp-event-aggregator' ); ?>
                                 </span>
@@ -782,7 +810,10 @@ if( is_object( $wpea_meetup_meetup_authorized_user ) ){
                                 <?php
                                 $wpea_fb_import_past_events = isset( $wpea_facebook_options['import_past_events'] ) ? $wpea_facebook_options['import_past_events'] : 'no';
                                 ?>
-                                <input type="checkbox" id="wpea_fb_import_past_events" name="facebook[import_past_events]" value="yes" <?php echo( ( 'yes' === $wpea_fb_import_past_events ) ? 'checked="checked"' : '' ); if (!wpea_is_pro()) {echo 'disabled="disabled"'; } ?> />
+                                <label class="wpea-switch">
+                                    <input type="checkbox" id="wpea_fb_import_past_events" name="facebook[import_past_events]" value="yes" <?php echo( ( 'yes' === $wpea_fb_import_past_events ) ? 'checked="checked"' : '' ); if (!wpea_is_pro()) {echo 'disabled="disabled"'; } ?> />
+                                    <span class="wpea-slider"></span>
+                                </label>
                                 <span class="wpea_small">
                                     <?php esc_attr_e( 'Check to import past events this option will import events from the last 2 years and upcoming events.', 'wp-event-aggregator' ); ?>
                                 </span>
@@ -800,11 +831,17 @@ if( is_object( $wpea_meetup_meetup_authorized_user ) ){
                                     if( wpea_is_pro() ){
                                         $wpea_advanced_fsync = isset( $wpea_facebook_options['advanced_sync'] ) ? $wpea_facebook_options['advanced_sync'] : 'no';
                                         ?>
-                                        <input type="checkbox" name="facebook[advanced_sync]" value="yes" <?php if( $wpea_advanced_fsync == 'yes' ) { echo 'checked="checked"'; } ?> />
+                                        <label class="wpea-switch">
+                                            <input type="checkbox" name="facebook[advanced_sync]" value="yes" <?php if( $wpea_advanced_fsync == 'yes' ) { echo 'checked="checked"'; } ?> />
+                                            <span class="wpea-slider"></span>
+                                        </label>
                                         <?php
                                     }else{
                                         ?>
-                                        <input type="checkbox" name="" disabled="disabled" />
+                                        <label class="wpea-switch">
+                                            <input type="checkbox" name="" disabled="disabled" />
+                                            <span class="wpea-slider"></span>
+                                        </label>
                                         <?php
                                     }
                                 ?>
@@ -828,6 +865,11 @@ if( is_object( $wpea_meetup_meetup_authorized_user ) ){
         <!-- iCal Tab Section -->
         <div id="icalsettings" class="wpea-setting-tab-content">
             <div class="wpea-card" >
+                <div class="header">
+                    <div class="text">
+                        <div class="header-title"><?php esc_html_e( 'iCalendar / .ics Settings', 'wp-event-aggregator' ); ?></div>
+                    </div>
+                </div>
                 <div class="wpea-content wpea_source_import" >
                     <!-- Microsoft Authorization Section -->
                     <?php do_action( 'wpea_microsoft_authorize' ); ?>
@@ -841,7 +883,10 @@ if( is_object( $wpea_meetup_meetup_authorized_user ) ){
                             <?php 
                                 $wpea_update_ical_events = isset( $wpea_ical_options['update_events'] ) ? $wpea_ical_options['update_events'] : 'no';
                             ?>
-                            <input type="checkbox" name="ical[update_events]" value="yes" <?php if( $wpea_update_ical_events == 'yes' ) { echo 'checked="checked"'; } ?> />
+                            <label class="wpea-switch">
+                                <input type="checkbox" name="ical[update_events]" value="yes" <?php if( $wpea_update_ical_events == 'yes' ) { echo 'checked="checked"'; } ?> />
+                                <span class="wpea-slider"></span>
+                            </label>
                             <span class="wpea_small">
                                 <?php esc_attr_e( 'Check to updates existing events.', 'wp-event-aggregator' ); ?>
                                 <?php printf( "( <em>%s</em> )", esc_attr__( 'Not Recommend', 'wp-event-aggregator' ) ); ?>
@@ -859,11 +904,17 @@ if( is_object( $wpea_meetup_meetup_authorized_user ) ){
                                 if( wpea_is_pro() ){
                                     $wpea_advanced_sync = isset( $wpea_ical_options['advanced_sync'] ) ? $wpea_ical_options['advanced_sync'] : 'no';
                                     ?>
-                                    <input type="checkbox" name="ical[advanced_sync]" value="yes" <?php if( $wpea_advanced_sync == 'yes' ) { echo 'checked="checked"'; } ?> />
+                                    <label class="wpea-switch">
+                                        <input type="checkbox" name="ical[advanced_sync]" value="yes" <?php if( $wpea_advanced_sync == 'yes' ) { echo 'checked="checked"'; } ?> />
+                                        <span class="wpea-slider"></span>
+                                    </label>
                                     <?php
                                 }else{
                                     ?>
-                                    <input type="checkbox" name="" disabled="disabled" />
+                                    <label class="wpea-switch">
+                                        <input type="checkbox" name="" disabled="disabled" />
+                                        <span class="wpea-slider"></span>
+                                    </label>
                                     <?php
                                 }
                             ?>
@@ -884,11 +935,17 @@ if( is_object( $wpea_meetup_meetup_authorized_user ) ){
                                 if( wpea_is_pro() ){
                                     $wpea_advanced_sync = isset( $wpea_ical_options['ical_cat_import'] ) ? $wpea_ical_options['ical_cat_import'] : 'no';
                                     ?>
-                                    <input type="checkbox" name="ical[ical_cat_import]" value="yes" <?php if( $wpea_advanced_sync == 'yes' ) { echo 'checked="checked"'; } ?> />
+                                    <label class="wpea-switch">
+                                        <input type="checkbox" name="ical[ical_cat_import]" value="yes" <?php if( $wpea_advanced_sync == 'yes' ) { echo 'checked="checked"'; } ?> />
+                                        <span class="wpea-slider"></span>
+                                    </label>
                                     <?php
                                 }else{
                                     ?>
-                                    <input type="checkbox" name="" disabled="disabled" />
+                                    <label class="wpea-switch">
+                                        <input type="checkbox" name="" disabled="disabled" />
+                                        <span class="wpea-slider"></span>
+                                    </label>
                                     <?php
                                 }
                             ?>
@@ -916,6 +973,11 @@ if( is_object( $wpea_meetup_meetup_authorized_user ) ){
         <!-- Aggregator General Tab Section -->
         <div id="aggregatorsetting" class="wpea-setting-tab-content">
             <div class="wpea-card" >
+                <div class="header">
+                    <div class="text">
+                        <div class="header-title"><?php esc_html_e( 'General Settings', 'wp-event-aggregator' ); ?></div>
+                    </div>
+                </div>
                 <div class="wpea-content wpea_source_import" >
                     
                     <!-- Move past events in trash -->
@@ -927,7 +989,10 @@ if( is_object( $wpea_meetup_meetup_authorized_user ) ){
                             <?php
                                 $wpea_move_peit = isset( $wpea_aggregator_options['move_peit'] ) ? $wpea_aggregator_options['move_peit'] : 'no';
                             ?>
-                            <input type="checkbox" name="wpea[move_peit]" value="yes" <?php if ( $wpea_move_peit == 'yes' ) { echo 'checked="checked"'; } ?> />
+                            <label class="wpea-switch">
+                                <input type="checkbox" name="wpea[move_peit]" value="yes" <?php if ( $wpea_move_peit == 'yes' ) { echo 'checked="checked"'; } ?> />
+                                <span class="wpea-slider"></span>
+                            </label>
                             <span class="wpea_small">
                                 <?php esc_attr_e( 'Check to move past events in the trash, Automatically move events to the trash 24 hours after their end date using wp-cron. This runs once daily in the background.', 'wp-event-aggregator' ); ?>
                             </span>
@@ -943,7 +1008,10 @@ if( is_object( $wpea_meetup_meetup_authorized_user ) ){
                             <?php
                                 $wpea_direct_link = isset($wpea_aggregator_options['direct_link']) ? $wpea_aggregator_options['direct_link'] : 'no';
                             ?>
-                            <input type="checkbox" name="wpea[direct_link]" value="yes" <?php if ($wpea_direct_link == 'yes') { echo 'checked="checked"'; }if (!wpea_is_pro()) {echo 'disabled="disabled"'; } ?> />
+                            <label class="wpea-switch">
+                                <input type="checkbox" name="wpea[direct_link]" value="yes" <?php if ($wpea_direct_link == 'yes') { echo 'checked="checked"'; }if (!wpea_is_pro()) {echo 'disabled="disabled"'; } ?> />
+                                <span class="wpea-slider"></span>
+                            </label>
                             <span class="wpea_small">
                                 <?php esc_attr_e('Check to enable direct event link to Event Source instead of event detail page.', 'wp-event-aggregator'); ?>
                             </span>
@@ -977,7 +1045,10 @@ if( is_object( $wpea_meetup_meetup_authorized_user ) ){
                             <?php
                                 $wpea_skip_trash = isset($wpea_aggregator_options['skip_trash']) ? $wpea_aggregator_options['skip_trash'] : 'no';
                             ?>
-                            <input type="checkbox" name="wpea[skip_trash]" value="yes" <?php if ($wpea_skip_trash == 'yes') { echo 'checked="checked"'; }if (!wpea_is_pro()) {echo 'disabled="disabled"'; } ?> />
+                            <label class="wpea-switch">
+                                <input type="checkbox" name="wpea[skip_trash]" value="yes" <?php if ($wpea_skip_trash == 'yes') { echo 'checked="checked"'; }if (!wpea_is_pro()) {echo 'disabled="disabled"'; } ?> />
+                                <span class="wpea-slider"></span>
+                            </label>
                             <span class="wpea_small">
                                 <?php esc_attr_e('Check to enable skip-the-trash events during importing.', 'wp-event-aggregator'); ?>
                             </span>
@@ -1054,7 +1125,7 @@ if( is_object( $wpea_meetup_meetup_authorized_user ) ){
                             $wpea_details_layout = isset( $wpea_aggregator_options['details_layout'] ) ? $wpea_aggregator_options['details_layout'] : 'default';
                             $is_pro = wpea_is_pro();
                             ?>
-                            <select name="wpea[details_layout]" id="wpea_details_layout" class="wpea_input_w25" style="min-width: 280px; padding: 6px;">
+                            <select name="wpea[details_layout]" id="wpea_details_layout">
                                 <option value="default" <?php selected( $wpea_details_layout, 'default' ); ?>><?php esc_html_e( 'Default Template', 'wp-event-aggregator' ); ?></option>
                                 <option value="template2" <?php selected( $wpea_details_layout, 'template2' ); ?> <?php echo ! $is_pro ? 'disabled' : ''; ?>><?php esc_html_e( 'Template 2 (Sidebar Layout)', 'wp-event-aggregator' ); ?><?php echo ! $is_pro ? ' — Pro' : ''; ?></option>
                                 <option value="template3" <?php selected( $wpea_details_layout, 'template3' ); ?> <?php echo ! $is_pro ? 'disabled' : ''; ?>><?php esc_html_e( 'Template 3 (Modern Grid Layout)', 'wp-event-aggregator' ); ?><?php echo ! $is_pro ? ' — Pro' : ''; ?></option>
@@ -1084,7 +1155,7 @@ if( is_object( $wpea_meetup_meetup_authorized_user ) ){
                             <?php
                             $wpea_sidebar_pos = isset( $wpea_aggregator_options['sidebar_position'] ) ? $wpea_aggregator_options['sidebar_position'] : 'right';
                             ?>
-                            <select name="wpea[sidebar_position]" id="wpea_sidebar_position" style="min-width: 180px; padding: 6px;">
+                            <select name="wpea[sidebar_position]" id="wpea_sidebar_position">
                                 <option value="right" <?php selected( $wpea_sidebar_pos, 'right' ); ?>><?php esc_html_e( 'Right Sidebar', 'wp-event-aggregator' ); ?></option>
                                 <option value="left" <?php selected( $wpea_sidebar_pos, 'left' ); ?>><?php esc_html_e( 'Left Sidebar', 'wp-event-aggregator' ); ?></option>
                             </select>
@@ -1134,7 +1205,10 @@ if( is_object( $wpea_meetup_meetup_authorized_user ) ){
                             <?php
                             $wpea_sbntb = isset( $wpea_aggregator_options['sbntb'] ) ? $wpea_aggregator_options['sbntb'] : 'no';
                             ?>
-                            <input type="checkbox" name="wpea[sbntb]" value="yes" <?php if ( $wpea_sbntb === 'yes' ) { echo 'checked="checked"'; } ?> />
+                            <label class="wpea-switch">
+                                <input type="checkbox" name="wpea[sbntb]" value="yes" <?php if ( $wpea_sbntb === 'yes' ) { echo 'checked="checked"'; } ?> />
+                                <span class="wpea-slider"></span>
+                            </label>
                             <span class="wpea_small">
                                 <?php esc_attr_e( 'Check to enable showing the buy ticket / registration section even for past events.', 'wp-event-aggregator' ); ?>
                             </span>
@@ -1199,11 +1273,11 @@ if( is_object( $wpea_meetup_meetup_authorized_user ) ){
 
                             <input type="hidden" name="wpea[wpea_event_default_thumbnail]" id="wpea-event_thumbnail_hidden_field" value="<?php echo esc_attr( $wpea_edt_id ); ?>" />
 
-                            <div class="action-buttons">
-                                <button type="button" id="wpea-choose-from-library-button" class="button-add-site-icon button"  >
+                            <div class="action-buttons" style="display:flex; gap:10px; flex-wrap:wrap; margin-top:8px;">
+                                <button type="button" id="wpea-choose-from-library-button" class="button-add-site-icon wpea_button secondary" style="margin-top:0; padding: 6px 14px !important; min-height: 32px; font-size: 13px;" >
                                     <?php echo esc_attr( $wpea_button_text ); ?>
                                 </button>
-                                <button id="wpea-js-remove-thumbnail" type="button" class="reset <?php echo esc_attr( $wpea_remove_class ); ?><?php echo esc_attr( $wpea_cfub ); ?>" >
+                                <button id="wpea-js-remove-thumbnail" type="button" class="reset wpea_button danger <?php echo esc_attr( $wpea_remove_class ); ?><?php echo esc_attr( $wpea_cfub ); ?>" style="margin-top:0; padding: 6px 14px !important; min-height: 32px; font-size: 13px;" >
                                     <?php esc_attr_e( 'Remove Event Thumbnail', 'wp-event-aggregator' ); ?>
                                 </button>
                             </div>
@@ -1222,7 +1296,10 @@ if( is_object( $wpea_meetup_meetup_authorized_user ) ){
                             <?php 
                                 $wpea_deactive_wpevents = isset( $wpea_aggregator_options['deactive_wpevents'] ) ? $wpea_aggregator_options['deactive_wpevents'] : 'no';
                             ?>
-                            <input type="checkbox" name="wpea[deactive_wpevents]" value="yes" <?php if( $wpea_deactive_wpevents == 'yes' ) { echo 'checked="checked"'; } ?> />
+                            <label class="wpea-switch">
+                                <input type="checkbox" name="wpea[deactive_wpevents]" value="yes" <?php if( $wpea_deactive_wpevents == 'yes' ) { echo 'checked="checked"'; } ?> />
+                                <span class="wpea-slider"></span>
+                            </label>
                             <span class="wpea_small">
                                 <?php esc_attr_e( 'Check to disable inbuilt event management system.', 'wp-event-aggregator' ); ?>
                             </span>
@@ -1238,7 +1315,10 @@ if( is_object( $wpea_meetup_meetup_authorized_user ) ){
                             <?php 
                                 $wpea_delete_wpdata = isset( $wpea_aggregator_options['delete_wpdata'] ) ? $wpea_aggregator_options['delete_wpdata'] : 'no';
                             ?>
-                            <input type="checkbox" name="wpea[delete_wpdata]" value="yes" <?php if( $wpea_delete_wpdata == 'yes' ) { echo 'checked="checked"'; } ?> />
+                            <label class="wpea-switch">
+                                <input type="checkbox" name="wpea[delete_wpdata]" value="yes" <?php if( $wpea_delete_wpdata == 'yes' ) { echo 'checked="checked"'; } ?> />
+                                <span class="wpea-slider"></span>
+                            </label>
                             <span class="wpea_small">
                                 <?php esc_attr_e( 'Delete WP Event Aggregator data like settings, scheduled imports, import history on Uninstall', 'wp-event-aggregator' ); ?>
                             </span>
@@ -1260,6 +1340,11 @@ if( is_object( $wpea_meetup_meetup_authorized_user ) ){
     <!-- Google Maps Tab Section -->
     <div id="googlemapsetting" class="wpea-setting-tab-content">
         <div class="wpea-card" >
+            <div class="header">
+                <div class="text">
+                    <div class="header-title"><?php esc_html_e( 'Google Maps API Settings', 'wp-event-aggregator' ); ?></div>
+                </div>
+            </div>
             <form method="post" id="wpea_gma_setting_form">
                 <div class="wpea-content wpea_source_import" >
                     <!-- Disable WP Events Section -->
@@ -1297,9 +1382,14 @@ if( is_object( $wpea_meetup_meetup_authorized_user ) ){
         </div>
     </div>
 
-    <!-- Google Maps Tab Section -->
+    <!-- License Tab Section -->
     <div id="licensesection" class="wpea-setting-tab-content">
         <div class="wpea-card" >
+            <div class="header">
+                <div class="text">
+                    <div class="header-title"><?php esc_html_e( 'License Key', 'wp-event-aggregator' ); ?></div>
+                </div>
+            </div>
             <?php
                 if( class_exists( 'WP_Event_Aggregator_Pro_Common' ) && method_exists( $importevents->common_pro, 'wpea_licence_page_in_setting' ) ){
                     $importevents->common_pro->wpea_licence_page_in_setting(); 

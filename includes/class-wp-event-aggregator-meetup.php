@@ -73,17 +73,23 @@ class WP_Event_Aggregator_Meetup {
 			$have_next_page = true;
 			
 			while( true === $have_next_page ){
-				$meetup_event_data   = $api->getGroupEvents( $meetup_group_id, $itemsnum, $endcursor );
+				$meetup_event_data = $api->getGroupEvents( $meetup_group_id, $itemsnum, $endcursor );
+				if ( empty( $meetup_event_data ) || ! isset( $meetup_event_data['data']['groupByUrlname']['events'] ) ) {
+					$wpea_errors[] = esc_html__( 'Unable to fetch events from Meetup. Please check the group URL or try again using Meetup OAuth in Settings.', 'wp-event-aggregator' );
+					return $imported_events;
+				}
 				$get_upcoming_events = $meetup_event_data['data']['groupByUrlname']['events'];
-				$meetup_events       = $get_upcoming_events['edges'];
+				$meetup_events       = isset( $get_upcoming_events['edges'] ) ? $get_upcoming_events['edges'] : array();
 			
 				if( !empty( $meetup_events ) ){
 					foreach ($meetup_events as $meetup_event) {
-						$imported_events[] = $this->save_meetup_event( $meetup_event['node'], $event_data );
+						if ( isset( $meetup_event['node'] ) ) {
+							$imported_events[] = $this->save_meetup_event( $meetup_event['node'], $event_data );
+						}
 					}	
 				}
-				$endcursor      = $get_upcoming_events['pageInfo']['endCursor'];
-				$have_next_page = $get_upcoming_events['pageInfo']['hasNextPage'];
+				$endcursor      = isset( $get_upcoming_events['pageInfo']['endCursor'] ) ? $get_upcoming_events['pageInfo']['endCursor'] : null;
+				$have_next_page = ! empty( $get_upcoming_events['pageInfo']['hasNextPage'] );
 			}
 
 			if ( ! empty( $event_data['import_past_events'] ) && method_exists( $api, 'getGroupPastEvents' ) ) {
@@ -104,27 +110,23 @@ class WP_Event_Aggregator_Meetup {
 
 					if ( isset( $meetup_past_event_data['data']['groupByUrlname']['pastEvents'] ) ) {
 						$get_past_events = $meetup_past_event_data['data']['groupByUrlname']['pastEvents'];
-						$meetup_events   = $get_past_events['edges'];
+						$meetup_events   = isset( $get_past_events['edges'] ) ? $get_past_events['edges'] : array();
 
 						if ( ! empty( $meetup_events ) ) {
 							foreach ( $meetup_events as $meetup_event ) {
-								$imported_events[] = $this->save_meetup_event( $meetup_event['node'], $event_data );
+								if ( isset( $meetup_event['node'] ) ) {
+									$imported_events[] = $this->save_meetup_event( $meetup_event['node'], $event_data );
+								}
 							}
 						}
 
-						$endcursor      = $get_past_events['pageInfo']['endCursor'];
-						$have_next_page = $get_past_events['pageInfo']['hasNextPage'];
+						$endcursor      = isset( $get_past_events['pageInfo']['endCursor'] ) ? $get_past_events['pageInfo']['endCursor'] : null;
+						$have_next_page = ! empty( $get_past_events['pageInfo']['hasNextPage'] );
 					} else {
 						$have_next_page = false;
 					}
 					$pageCount++;
 				}
-			}
-
-			// Meetup group reviews sync (12h transient controlled, Pro feature).
-			global $importevents;
-			if ( ! empty( $importevents->reviews ) && method_exists( $importevents->reviews, 'sync_group_reviews' ) ) {
-				$importevents->reviews->sync_group_reviews( $meetup_group_id );
 			}
 
 			return $imported_events;
@@ -134,7 +136,7 @@ class WP_Event_Aggregator_Meetup {
 				foreach ( $event_ids as $event_id ) {
 					if ( ! empty( $event_id ) ) {
 						$meetup_event_data = $api->getEvent( $event_id );
-						$meetup_event      = $meetup_event_data['data']['event'];				
+						$meetup_event      = isset( $meetup_event_data['data']['event'] ) ? $meetup_event_data['data']['event'] : null;
 						if( !empty( $meetup_event ) ){
 							$imported_events[] = $this->save_meetup_event( $meetup_event, $event_data );	
 						}else{

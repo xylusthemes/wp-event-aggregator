@@ -268,23 +268,24 @@ class WP_Event_Aggregator_Common {
 	 */
 	public function get_source_data( $source_data = array(), $schedule_title = '' ) {
 		
-		$source = '';
+		$source      = '';
+		$clean_title = trim( preg_replace( '/\s*\([^)]*\)$/', '', $schedule_title ) );
 		if( $source_data['import_by'] == 'facebook_organization' ){
 			if( $source_data['page_username'] != 'me' ){
-				$source = '<a href="https://facebook.com/' . $source_data['page_username'] . '" target="_blank" >' . $schedule_title . '</a>';
+				$source = '<a href="https://facebook.com/' . $source_data['page_username'] . '" target="_blank" >' . $clean_title . '</a>';
 			}
 		}elseif( $source_data['import_by'] == 'organizer_id' ){
-			$source = '<a href="https://eventbrite.com/o/' . $source_data['organizer_id'] . '" target="_blank" >' . $schedule_title . '</a>';
+			$source = '<a href="https://eventbrite.com/o/' . $source_data['organizer_id'] . '" target="_blank" >' . $clean_title . '</a>';
 		}elseif( $source_data['import_by'] == 'collection_id' ){
-			$source = '<a href="https://eventbrite.com/cc/' . $source_data['collection_id'] . '" target="_blank" >' . $schedule_title . '</a>';
+			$source = '<a href="https://eventbrite.com/cc/' . $source_data['collection_id'] . '" target="_blank" >' . $clean_title . '</a>';
 		}elseif( $source_data['import_by'] == 'ical_url' ){
 			$source = '<a href="' . $source_data['ical_url'] . '" target="_blank" >iCal URL</a>';
 		}elseif( $source_data['import_by'] == 'facebook_group' ){
 			$source = '<a href="https://www.facebook.com/groups/' . $source_data['facebook_group_id'] . '" target="_blank" >Facebook Group</a>';
 		}elseif( $source_data['import_by'] == 'group_url' ){
-			$source = '<a href="' . $source_data['meetup_url'] . '" target="_blank" >' . $schedule_title . '</a>';
+			$source = '<a href="' . $source_data['meetup_url'] . '" target="_blank" >' . $clean_title . '</a>';
 		}elseif( $source_data['import_by'] == 'outlook_calendar' ){
-			$source = 'Microsoft Outlook '. $schedule_title;
+			$source = 'Microsoft Outlook '. $clean_title;
 		}else{
 			$source = 'No Data Found';
 		}
@@ -1606,6 +1607,7 @@ class WP_Event_Aggregator_Common {
             'wp-smart-import' => array( 'plugin_name' => esc_html__( 'WP Smart Import : Import any XML File to WordPress', 'wp-event-aggregator' ), 'description' => 'The most powerful solution for importing any CSV files to WordPress. Create Posts and Pages any Custom Posttype with content from any CSV file.' ),
             'xylus-events-calendar' => array( 'plugin_name' => esc_html__( 'Xylus Events Calendar', 'wp-event-aggregator' ), 'description' => 'Display upcoming events from multiple sources in a responsive calendar with customizable layouts like grid, row, calendar, and masonry.' ),
             'xt-feed-for-linkedin' => array( 'plugin_name' => esc_html__( 'XT Feed for LinkedIn', 'wp-event-aggregator' ), 'description' => 'XT Feed for LinkedIn auto-shares WordPress posts to LinkedIn with one click, making content distribution easy and boosting your reach effortlessly.' ),
+            'xt-facebook-events' => array( 'plugin_name' => esc_html__( 'XT Event Widget for Social Events', 'wp-event-aggregator' ), 'description' => 'Display Facebook Page events in your WordPress website sidebar or anywhere using a clean, responsive widget and shortcode.' ),
         );
     }
 

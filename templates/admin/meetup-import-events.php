@@ -24,7 +24,7 @@ global $importevents;
 	<?php 
 		if( $ntab == 'import' ){ ?>
             <form method="post" id="wpea_meetup_form">
-				<div class="wpea-card" >			
+				<div class="wpea-card" >
 					<div class="wpea-content wpea_source_import" >
 						<div class="wpea-inner-main-section" >
 							<div class="wpea-inner-section-1" >

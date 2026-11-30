@@ -46,9 +46,12 @@
         });
     
         jQuery('#import_type').on('change', function(){
+            var $wrap = jQuery(this).closest('.wpea-inner-section-2');
             if( jQuery(this).val() != 'onetime' ){
+                $wrap.addClass('wpea-show-frequency');
                 jQuery('.hide_frequency .import_frequency').show();
             }else{
+                $wrap.removeClass('wpea-show-frequency');
                 jQuery('.hide_frequency .import_frequency').hide();
             }
         });
@@ -103,9 +106,12 @@
 		});
 
 		jQuery('#import_type').on('change', function(){
+			var $wrap = jQuery(this).closest('.wpea-inner-section-2');
 			if( jQuery(this).val() != 'onetime' ){
+				$wrap.addClass('wpea-show-frequency');
 				jQuery('.hide_frequency .import_frequency').show();
 			}else{
+				$wrap.removeClass('wpea-show-frequency');
 				jQuery('.hide_frequency .import_frequency').hide();
 			}
 		});
@@ -446,6 +452,41 @@ jQuery(document).ready(function($) {
 				jQuery('.date-range-section').show();
 			} else {
 				jQuery('.date-range-section').hide();
+			}
+		});
+
+		$(document).on('mouseenter', '.wpea-tooltip', function() {
+			var $tooltip = $(this);
+			var $popper = $tooltip.find('.wpea-popper');
+			if (!$popper.length) return;
+
+			$popper.removeClass('wpea-popper--bottom').css({ left: '10px', transform: 'translate(-50%, -100%)' });
+			$popper.find('.wpea-popper__arrow').css('left', '50%');
+
+			var rect = this.getBoundingClientRect();
+			var popperH = $popper.outerHeight() || 100;
+			var popperW = $popper.outerWidth() || 300;
+			var adminBarH = $('#wpadminbar').length ? $('#wpadminbar').outerHeight() : 32;
+			var openBottom = (rect.top - popperH - 12) < adminBarH;
+
+			if (openBottom) {
+				$popper.addClass('wpea-popper--bottom').css('transform', 'translate(-50%, 0)');
+			}
+
+			var minLeft = ($('#adminmenuwrap').is(':visible') ? $('#adminmenuwrap').outerWidth() : 0) + 12;
+			var maxRight = $(window).width() - 12;
+			var centerX = rect.left + 10;
+			var shiftX = 0;
+
+			if (centerX - popperW / 2 < minLeft) {
+				shiftX = minLeft - (centerX - popperW / 2);
+			} else if (centerX + popperW / 2 > maxRight) {
+				shiftX = maxRight - (centerX + popperW / 2);
+			}
+
+			if (shiftX !== 0) {
+				$popper.css('left', (10 + shiftX) + 'px');
+				$popper.find('.wpea-popper__arrow').css('left', (popperW / 2 - shiftX) + 'px');
 			}
 		});
 	});

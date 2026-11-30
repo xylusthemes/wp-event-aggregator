@@ -18,7 +18,12 @@ $wpea_counts = $importevents->common->wpea_get_wpea_events_counts();
                 <div class="delete_notice"></div>
                 <div id="postbox-container-2" class="postbox-container">
                     <div class="wpea-app">
-                        <div class="wpea-card" style="margin-top:20px;" >			
+                        <div class="wpea-card" style="margin-top:20px;" >
+                            <div class="header">
+                                <div class="text">
+                                    <div class="header-title"><?php esc_html_e( 'Dashboard', 'wp-event-aggregator' ); ?></div>
+                                </div>
+                            </div>
                             <div class="wpea-content"  aria-expanded="true"  >
                                 <div id="wpea-dashboard" class="wrap about-wrap" >
                                     <div class="wpea-w-row" >
