@@ -92,11 +92,14 @@ class WP_Event_Aggregator_List_Table extends WP_List_Table {
 		}
 
 		$ra_html = $this->row_actions( $actions );
-		$return  = sprintf( '<strong>%1$s</strong>
-			<span>%2$s</span></br>
-			<span>%3$s</span></br>
-			<span>%4$s</span></br>
-			<span style="color:silver">(id:%5$s)</span>%6$s',
+		$return  = sprintf( '<div style="display:flex; flex-direction:column; gap:4px; font-size:13px;">
+			<div><strong>%1$s</strong></div>
+			<div>%2$s</div>
+			<div>%3$s</div>
+			<div>%4$s</div>
+			<div><span style="color:silver">(id:%5$s)</span></div>
+			<div>%6$s</div>
+		</div>',
 			$schedule_title,
 			__('Origin', 'wp-event-aggregator') . ': <b>' . ucfirst( $item["import_origin"] ) . '</b>',
 			__('Import Into', 'wp-event-aggregator') . ': <b>' . $import_into . '</b>',
@@ -153,16 +156,22 @@ class WP_Event_Aggregator_List_Table extends WP_List_Table {
 
 		$total_import = '';
 		if( $item['total_import'] > 0 ){
-			$total_import = "<strong>".esc_html__( 'Total Imported Events:', 'wp-event-aggregator' )."</strong> ".$item['total_import'];	
+			$total_import = '<div><strong>'.esc_html__( 'Total Imported Events:', 'wp-event-aggregator' ).'</strong> '.$item['total_import'].'</div>';
 		}
-		// Return the title contents.
-		return sprintf( '<a class="button-primary" href="%1$s">%2$s</a><br/>%3$s<br/>%4$s<br/>%5$s<br/><br/>%6$s',
+		$last_import_html = ! empty( $item['last_import'] ) ? '<div>' . $item['last_import'] . '</div>' : '';
+		$stats_html       = ! empty( $item['stats'] ) ? '<div>' . $item['stats'] . '</div>' : '';
+		$current_html     = ! empty( $current_import ) ? '<div>' . $current_import . '</div>' : '';
+
+		return sprintf( '<div style="display:flex; flex-direction:column; gap:4px; font-size:13px;">
+			<div><a class="button-primary" href="%1$s">%2$s</a></div>
+			%3$s%4$s%5$s%6$s
+		</div>',
 			esc_url( wp_nonce_url( add_query_arg( $xtmi_run_import_args ), 'wpea_run_import_nonce' ) ),
 			esc_html__( 'Import Now', 'wp-event-aggregator' ),
-			$item['last_import'],
-			$item['stats'],
+			$last_import_html,
+			$stats_html,
 			$total_import,
-			$current_import
+			$current_html
 		);
 	}
 
@@ -183,14 +192,32 @@ class WP_Event_Aggregator_List_Table extends WP_List_Table {
 		$columns = array(
 		 'cb'                 => '<input type="checkbox" />',
 		 'title'              => __( 'Scheduled Import', 'wp-event-aggregator' ),
-		 'import_status'      => __( 'Import Event Status', 'wp-event-aggregator' ),
-		 'import_category'    => __( 'Import Category', 'wp-event-aggregator' ),
-		 'import_frequency'   => __( 'Import Frequency', 'wp-event-aggregator' ),
+		 'import_details'     => __( 'Import Details', 'wp-event-aggregator' ),
 		 'next_run'           => __( 'Next Run', 'wp-event-aggregator' ),
 		 'action'             => __( 'Action', 'wp-event-aggregator' ),
-		 'active_pause'     => __( 'Active/Pause', 'wp-event-aggregator' ),
+		 'active_pause'       => __( 'Active/Pause', 'wp-event-aggregator' ),
 		);
 		return $columns;
+	}
+
+	/**
+	 * Setup output for combined Import Details column.
+	 *
+	 * @param array $item Items.
+	 * @return string
+	 */
+	function column_import_details( $item ) {
+		$lines = array();
+		if ( ! empty( $item['import_status'] ) ) {
+			$lines[] = '<div><strong>' . esc_html__( 'Import Event Status', 'wp-event-aggregator' ) . ' :</strong> ' . esc_html( $item['import_status'] ) . '</div>';
+		}
+		if ( ! empty( $item['import_frequency'] ) ) {
+			$lines[] = '<div><strong>' . esc_html__( 'Import Frequency', 'wp-event-aggregator' ) . ' :</strong> ' . esc_html( $item['import_frequency'] ) . '</div>';
+		}
+		if ( ! empty( $item['import_category'] ) ) {
+			$lines[] = '<div><strong>' . esc_html__( 'Import Category', 'wp-event-aggregator' ) . ' :</strong> ' . esc_html( $item['import_category'] ) . '</div>';
+		}
+		return '<div style="display:flex; flex-direction:column; gap:4px; font-size:13px;">' . implode( '', $lines ) . '</div>';
 	}
 
 	public function get_bulk_actions() {

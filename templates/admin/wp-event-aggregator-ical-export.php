@@ -17,6 +17,12 @@ $wpea_export_taxonomy  = $importevents->ical_export->get_export_taxonomy();
 ?>
 
 <div class="wpea-card wpea-ical-export-card" style="margin-top: 20px;">
+	<div class="header">
+		<div class="text">
+			<div class="header-title"><?php esc_html_e( 'iCal Export', 'wp-event-aggregator' ); ?></div>
+		</div>
+	</div>
+	<div class="wpea-content wpea_source_import">
 	<form method="get" action="<?php echo esc_url( admin_url( 'admin-post.php' ) ); ?>" class="wpea-ical-export-form">
 		<input type="hidden" name="action" value="wpea_export_ical" />
 		<?php wp_nonce_field( 'wpea_export_ical_nonce_action', 'wpea_export_ical_nonce' ); ?>
@@ -27,7 +33,7 @@ $wpea_export_taxonomy  = $importevents->ical_export->get_export_taxonomy();
 		<?php else : ?>
 			<div class="wpea-inner-main-section">
 				<div class="wpea-inner-section-1">
-					<label for="wpea_ical_date_filter"><?php esc_html_e( 'Date filter', 'wp-event-aggregator' ); ?></label>
+					<label class="wpea-title-text" for="wpea_ical_date_filter"><?php esc_html_e( 'Date filter', 'wp-event-aggregator' ); ?></label>
 				</div>
 				<div class="wpea-inner-section-2">
 					<select id="wpea_ical_date_filter" name="date_filter" class="wpea-ical-control">
@@ -41,7 +47,7 @@ $wpea_export_taxonomy  = $importevents->ical_export->get_export_taxonomy();
 
 			<div class="wpea-inner-main-section date-range-section" style="display: none;">
 				<div class="wpea-inner-section-1">
-					<span><?php esc_html_e( 'Date range', 'wp-event-aggregator' ); ?></span>
+					<span class="wpea-title-text"><?php esc_html_e( 'Date range', 'wp-event-aggregator' ); ?></span>
 				</div>
 				<div class="wpea-inner-section-2">
 					<div class="wpea-ical-inline-fields">
@@ -51,13 +57,13 @@ $wpea_export_taxonomy  = $importevents->ical_export->get_export_taxonomy();
 						<label for="wpea_ical_end_date"><?php esc_html_e( 'End', 'wp-event-aggregator' ); ?></label>
 						<input type="date" id="wpea_ical_end_date" name="end_date" value="" />
 					</div>
-					<p class="description"><?php esc_html_e( 'Used only when Custom date range is selected.', 'wp-event-aggregator' ); ?></p>
+					<span class="wpea_small"><?php esc_html_e( 'Used only when Custom date range is selected.', 'wp-event-aggregator' ); ?></span>
 				</div>
 			</div>
 
 			<div class="wpea-inner-main-section">
 				<div class="wpea-inner-section-1">
-					<label for="wpea_ical_post_status"><?php esc_html_e( 'Post status', 'wp-event-aggregator' ); ?></label>
+					<label class="wpea-title-text" for="wpea_ical_post_status"><?php esc_html_e( 'Post status', 'wp-event-aggregator' ); ?></label>
 				</div>
 				<div class="wpea-inner-section-2">
 					<select id="wpea_ical_post_status" name="post_status" class="wpea-ical-control">
@@ -123,25 +129,32 @@ $wpea_export_taxonomy  = $importevents->ical_export->get_export_taxonomy();
 
 			<div class="wpea-inner-main-section">
 				<div class="wpea-inner-section-1">
-					<span><?php esc_html_e( 'iCal fields', 'wp-event-aggregator' ); ?></span>
+					<span class="wpea-title-text"><?php esc_html_e( 'iCal fields', 'wp-event-aggregator' ); ?></span>
 				</div>
 				<div class="wpea-inner-section-2">
 					<div class="wpea-ical-checkboxes">
-						<label>
-							<input type="checkbox" name="include_description" value="1" checked="checked" />
-							<?php esc_html_e( 'Include description', 'wp-event-aggregator' ); ?>
-						</label>
-						<label>
-							<input type="checkbox" name="include_location" value="1" checked="checked" />
-							<?php esc_html_e( 'Include location', 'wp-event-aggregator' ); ?>
-						</label>
+						<span class="wpea-switch-label">
+							<label class="wpea-switch">
+								<input type="checkbox" name="include_description" value="1" checked="checked" />
+								<span class="wpea-slider"></span>
+							</label>
+							<span><?php esc_html_e( 'Include description', 'wp-event-aggregator' ); ?></span>
+						</span>
+						<span class="wpea-switch-label">
+							<label class="wpea-switch">
+								<input type="checkbox" name="include_location" value="1" checked="checked" />
+								<span class="wpea-slider"></span>
+							</label>
+							<span><?php esc_html_e( 'Include location', 'wp-event-aggregator' ); ?></span>
+						</span>
 					</div>
 				</div>
 			</div>
 
 			<div class="wpea-ical-actions">
-				<?php submit_button( __( 'Export iCal File', 'wp-event-aggregator' ), 'primary', 'submit', false ); ?>
+				<button type="submit" name="submit" id="submit" class="wpea_button"><?php esc_html_e( 'Export iCal File', 'wp-event-aggregator' ); ?></button>
 			</div>
 		<?php endif; ?>
 	</form>
+	</div>
 </div>

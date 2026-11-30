@@ -25,7 +25,7 @@ global $importevents;
 	<?php 
 		if( $ntab == 'import' ){ ?>
             <form method="post" enctype="multipart/form-data" id="wpea_eventbrite_form">
-				<div class="wpea-card" >			
+				<div class="wpea-card" >
 					<div class="wpea-content wpea_source_import" >
 						<div class="wpea-inner-main-section" >
 							<div class="wpea-inner-section-1" >

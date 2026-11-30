@@ -611,41 +611,53 @@ class WP_Event_Aggregator_Admin {
 		}
 	    iframe_header();
 	    $history_id = isset( $_GET['history'] ) ? absint( $_GET['history'] ) : 0; // phpcs:ignore WordPress.Security.NonceVerification.Recommended
+	    ?>
+	    <div class="wpea-history-modal-wrap">
+	    <?php
 	    if( $history_id > 0){
 	    	$imported_data = get_post_meta($history_id, 'imported_data', true);
 	    	if(!empty($imported_data)){
 	    		?>
-			    <table class="widefat fixed striped">
+			    <table class="wpea-history-modal-table">
 				<thead>
 					<tr>
-						<th id="title" class="column-title column-primary"><?php esc_html_e( 'Event', 'wp-event-aggregator' ); ?></th>
-						<th id="action" class="column-operation"><?php esc_html_e( 'Created/Updated', 'wp-event-aggregator' ); ?></th>
-						<th id="action" class="column-date"><?php esc_html_e( 'Action', 'wp-event-aggregator' ); ?></th>
+						<th id="title" class="column-title column-primary" style="width: 58%;"><?php esc_html_e( 'Event', 'wp-event-aggregator' ); ?></th>
+						<th id="operation" class="column-operation" style="width: 24%;"><?php esc_html_e( 'Created/Updated', 'wp-event-aggregator' ); ?></th>
+						<th id="action" class="column-date" style="width: 18%; text-align: right;"><?php esc_html_e( 'Action', 'wp-event-aggregator' ); ?></th>
 					</tr>
 				</thead>
 				<tbody id="the-list">
 					<?php
 					foreach ($imported_data as $event) {
+						$status_raw   = isset( $event['status'] ) ? strtolower( $event['status'] ) : '';
+						$badge_class  = 'wpea-status-badge--default';
+						if ( 'created' === $status_raw ) {
+							$badge_class = 'wpea-status-badge--created';
+						} elseif ( 'updated' === $status_raw ) {
+							$badge_class = 'wpea-status-badge--updated';
+						}
 						?>
 						<tr>
 							<td class="title column-title">
 								<?php 
 								printf(
-									'<a href="%1$s" target="_blank">%2$s</a>',
+									'<a class="wpea-modal-event-link" href="%1$s" target="_blank">%2$s</a>',
 									esc_url( get_the_permalink($event['id'] ) ),
-									esc_attr( get_the_title( $event['id'] ) )
+									esc_html( get_the_title( $event['id'] ) )
 								);
 								?>
 							</td>
-							<td class="title column-title">
-								<?php echo esc_attr( ucfirst( $event['status'] ) ); ?>
+							<td class="column-operation">
+								<span class="wpea-status-badge <?php echo esc_attr( $badge_class ); ?>">
+									<?php echo esc_html( ucfirst( $event['status'] ) ); ?>
+								</span>
 							</td>
-							<td class="title column-action">
+							<td class="column-action" style="text-align: right;">
 								<?php 
 								printf(
-									'<a href="%1$s" target="_blank">%2$s</a>',
+									'<a class="wpea-modal-edit-btn" href="%1$s" target="_blank">%2$s</a>',
 									esc_url( get_edit_post_link( $event['id'] ) ),
-									esc_attr__( 'Edit', 'wp-event-aggregator' )
+									esc_html__( 'Edit', 'wp-event-aggregator' )
 								);
 								?>
 							</td>
@@ -656,8 +668,6 @@ class WP_Event_Aggregator_Admin {
 					</tbody>
 				</table>
 				<?php
-	    		?>
-	    		<?php
 	    	}else{
 	    		?>
 	    		<div class="wpea_no_import_events">
@@ -673,12 +683,102 @@ class WP_Event_Aggregator_Admin {
     		<?php
 	    }
 	    ?>
+	    </div>
 	    <style>
-	    	.wpea_no_import_events{
-				text-align: center;
-				margin-top: 60px;
-				font-size: 1.4em;
-			}
+	    	body {
+	    		background: #f8fafc;
+	    		margin: 0;
+	    	}
+	    	.wpea-history-modal-wrap {
+	    		padding: 20px;
+	    		font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen-Sans, Ubuntu, Cantarell, "Helvetica Neue", sans-serif;
+	    		box-sizing: border-box;
+	    	}
+	    	.wpea-history-modal-table {
+	    		width: 100%;
+	    		background: #ffffff;
+	    		border: 1px solid #e2e8f0;
+	    		border-radius: 8px;
+	    		overflow: hidden;
+	    		border-collapse: separate;
+	    		border-spacing: 0;
+	    		box-shadow: 0 2px 5px rgba(0, 0, 0, 0.04);
+	    	}
+	    	.wpea-history-modal-table thead th {
+	    		background: #f8fafc;
+	    		color: #0f172a;
+	    		font-weight: 600;
+	    		font-size: 13px;
+	    		text-align: left;
+	    		padding: 12px 16px;
+	    		border-bottom: 1px solid #e2e8f0;
+	    	}
+	    	.wpea-history-modal-table tbody td {
+	    		padding: 11px 16px;
+	    		font-size: 13.5px;
+	    		color: #334155;
+	    		border-bottom: 1px solid #f1f5f9;
+	    		vertical-align: middle;
+	    	}
+	    	.wpea-history-modal-table tbody tr:last-child td {
+	    		border-bottom: none;
+	    	}
+	    	.wpea-history-modal-table tbody tr:hover td {
+	    		background: #f8fafc;
+	    	}
+	    	.wpea-modal-event-link {
+	    		color: #0f172a;
+	    		font-weight: 600;
+	    		text-decoration: none;
+	    		transition: color 0.15s ease;
+	    	}
+	    	.wpea-modal-event-link:hover {
+	    		color: #005AE0;
+	    	}
+	    	.wpea-status-badge {
+	    		display: inline-flex;
+	    		align-items: center;
+	    		padding: 3px 10px;
+	    		border-radius: 999px;
+	    		font-size: 12px;
+	    		font-weight: 600;
+	    	}
+	    	.wpea-status-badge--created {
+	    		background: #dcfce7;
+	    		color: #166534;
+	    	}
+	    	.wpea-status-badge--updated {
+	    		background: #dbeafe;
+	    		color: #1e40af;
+	    	}
+	    	.wpea-status-badge--default {
+	    		background: #f1f5f9;
+	    		color: #475569;
+	    	}
+	    	.wpea-modal-edit-btn {
+	    		display: inline-flex;
+	    		align-items: center;
+	    		justify-content: center;
+	    		padding: 5px 14px;
+	    		border-radius: 6px;
+	    		background: #005AE0;
+	    		color: #ffffff;
+	    		font-size: 12.5px;
+	    		font-weight: 600;
+	    		text-decoration: none;
+	    		transition: background-color 0.15s ease;
+	    	}
+	    	.wpea-modal-edit-btn:hover,
+	    	.wpea-modal-edit-btn:focus {
+	    		background: #0045b5;
+	    		color: #ffffff;
+	    	}
+	    	.wpea_no_import_events {
+	    		text-align: center;
+	    		margin-top: 60px;
+	    		font-size: 1.2em;
+	    		color: #64748b;
+	    	}
 	    </style>
 	    <?php
 	    iframe_footer();

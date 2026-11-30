@@ -150,6 +150,12 @@ registerBlockType('wpea-block/wp-events', {
       }, {
         label: 'Style 4',
         value: 'style4'
+      }, {
+        label: 'Style 5',
+        value: 'style5'
+      }, {
+        label: 'Style 6',
+        value: 'style6'
       }],
       onChange: value => setAttributes({
         layout: value
