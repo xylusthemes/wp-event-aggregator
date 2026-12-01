@@ -9,7 +9,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-11-30T11:03:44+00:00\n"
+"POT-Creation-Date: 2026-12-01T07:01:23+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: wp-event-aggregator\n"
@@ -17,7 +17,7 @@ msgstr ""
 #. Plugin Name of the plugin
 #: wp-event-aggregator.php
 #: includes/class-wp-event-aggregator-admin.php:77
-#: includes/class-wp-event-aggregator-common.php:258
+#: includes/class-wp-event-aggregator-common.php:261
 #: templates/admin/wp-event-aggregator-wizard.php:6
 msgid "WP Event Aggregator"
 msgstr ""
@@ -47,7 +47,7 @@ msgid "WP Event Aggregator Widget"
 msgstr ""
 
 #: includes/class-wp-event-aggregator-admin.php:80
-#: includes/class-wp-event-aggregator-common.php:1490
+#: includes/class-wp-event-aggregator-common.php:1493
 #: templates/admin/wp-event-aggregator-dashboard.php:24
 msgid "Dashboard"
 msgstr ""
@@ -97,7 +97,7 @@ msgid "Shortcode"
 msgstr ""
 
 #: includes/class-wp-event-aggregator-admin.php:112
-#: includes/class-wp-event-aggregator-common.php:1520
+#: includes/class-wp-event-aggregator-common.php:1523
 msgid "Support"
 msgstr ""
 
@@ -294,17 +294,17 @@ msgid "Import Facebook Events"
 msgstr ""
 
 #: includes/class-wp-event-aggregator-admin.php:515
-#: includes/class-wp-event-aggregator-common.php:1603
+#: includes/class-wp-event-aggregator-common.php:1606
 msgid "Import Eventbrite Events"
 msgstr ""
 
 #: includes/class-wp-event-aggregator-admin.php:516
-#: includes/class-wp-event-aggregator-common.php:1605
+#: includes/class-wp-event-aggregator-common.php:1608
 msgid "Import Meetup Events"
 msgstr ""
 
 #: includes/class-wp-event-aggregator-admin.php:517
-#: includes/class-wp-event-aggregator-common.php:1602
+#: includes/class-wp-event-aggregator-common.php:1605
 msgid "WP Bulk Delete"
 msgstr ""
 
@@ -316,45 +316,49 @@ msgstr ""
 msgid "Event Schema / Structured Data: Google Rich Snippet Schema for Event"
 msgstr ""
 
-#: includes/class-wp-event-aggregator-admin.php:624
+#: includes/class-wp-event-aggregator-admin.php:610
+msgid "You do not have permission to view this page."
+msgstr ""
+
+#: includes/class-wp-event-aggregator-admin.php:627
 #: includes/class-wp-event-aggregator-cpt.php:102
 msgid "Event"
 msgstr ""
 
-#: includes/class-wp-event-aggregator-admin.php:625
+#: includes/class-wp-event-aggregator-admin.php:628
 msgid "Created/Updated"
 msgstr ""
 
-#: includes/class-wp-event-aggregator-admin.php:626
+#: includes/class-wp-event-aggregator-admin.php:629
 #: includes/class-wp-event-aggregator-list-table.php:197
 #: includes/class-wp-event-aggregator-list-table.php:697
 #: includes/class-wp-event-aggregator-list-table.php:872
 msgid "Action"
 msgstr ""
 
-#: includes/class-wp-event-aggregator-admin.php:660
+#: includes/class-wp-event-aggregator-admin.php:663
 #: includes/class-wp-event-aggregator-list-table.php:75
 msgid "Edit"
 msgstr ""
 
-#: includes/class-wp-event-aggregator-admin.php:674
-#: includes/class-wp-event-aggregator-admin.php:681
+#: includes/class-wp-event-aggregator-admin.php:677
+#: includes/class-wp-event-aggregator-admin.php:684
 msgid "No Data Found"
 msgstr ""
 
-#: includes/class-wp-event-aggregator-admin.php:798
+#: includes/class-wp-event-aggregator-admin.php:801
 msgid "Authorized Successfully."
 msgstr ""
 
-#: includes/class-wp-event-aggregator-admin.php:800
+#: includes/class-wp-event-aggregator-admin.php:803
 msgid "Please insert Meetup Auth Key and Secret."
 msgstr ""
 
-#: includes/class-wp-event-aggregator-admin.php:802
+#: includes/class-wp-event-aggregator-admin.php:805
 msgid "Something went wrong during authorization. Please try again."
 msgstr ""
 
-#: includes/class-wp-event-aggregator-admin.php:875
+#: includes/class-wp-event-aggregator-admin.php:878
 msgid "<strong>Scheduled imports are paused.</strong> WP-Cron is disabled on your site, so scheduled imports won’t run automatically. Enable WP-Cron or set a server cron job to keep imports running smoothly."
 msgstr ""
 
@@ -370,60 +374,60 @@ msgstr ""
 msgid "These categories are assign to imported event."
 msgstr ""
 
-#: includes/class-wp-event-aggregator-common.php:159
+#: includes/class-wp-event-aggregator-common.php:162
 msgid "Event Type:"
 msgstr ""
 
-#: includes/class-wp-event-aggregator-common.php:182
+#: includes/class-wp-event-aggregator-common.php:185
 msgid "Event Type 2:"
 msgstr ""
 
-#: includes/class-wp-event-aggregator-common.php:212
+#: includes/class-wp-event-aggregator-common.php:215
 msgid "The Events Calendar"
 msgstr ""
 
-#: includes/class-wp-event-aggregator-common.php:217
+#: includes/class-wp-event-aggregator-common.php:220
 msgid "Events Manager"
 msgstr ""
 
-#: includes/class-wp-event-aggregator-common.php:222
+#: includes/class-wp-event-aggregator-common.php:225
 msgid "Event Organiser"
 msgstr ""
 
-#: includes/class-wp-event-aggregator-common.php:227
+#: includes/class-wp-event-aggregator-common.php:230
 msgid "EventON"
 msgstr ""
 
-#: includes/class-wp-event-aggregator-common.php:232
+#: includes/class-wp-event-aggregator-common.php:235
 msgid "EventPrime"
 msgstr ""
 
-#: includes/class-wp-event-aggregator-common.php:237
+#: includes/class-wp-event-aggregator-common.php:240
 msgid "All-in-one Event Calendar"
 msgstr ""
 
-#: includes/class-wp-event-aggregator-common.php:242
+#: includes/class-wp-event-aggregator-common.php:245
 msgid "My Calendar"
 msgstr ""
 
-#: includes/class-wp-event-aggregator-common.php:247
+#: includes/class-wp-event-aggregator-common.php:250
 msgid "Event Espresso (EE4)"
 msgstr ""
 
-#: includes/class-wp-event-aggregator-common.php:252
+#: includes/class-wp-event-aggregator-common.php:255
 msgid "Easy Events Calendar"
 msgstr ""
 
-#: includes/class-wp-event-aggregator-common.php:339
+#: includes/class-wp-event-aggregator-common.php:342
 msgid "Invalid image URL"
 msgstr ""
 
-#: includes/class-wp-event-aggregator-common.php:701
+#: includes/class-wp-event-aggregator-common.php:704
 msgid "Event(s) successfully imported."
 msgstr ""
 
 #. translators: %d: Number of events Created.
-#: includes/class-wp-event-aggregator-common.php:704
+#: includes/class-wp-event-aggregator-common.php:707
 #: includes/class-wp-event-aggregator-list-table.php:135
 #: includes/class-wp-event-aggregator-list-table.php:421
 #: includes/class-wp-event-aggregator-list-table.php:622
@@ -432,7 +436,7 @@ msgid "%d Created"
 msgstr ""
 
 #. translators: %d: Number of events Updated.
-#: includes/class-wp-event-aggregator-common.php:708
+#: includes/class-wp-event-aggregator-common.php:711
 #: includes/class-wp-event-aggregator-list-table.php:139
 #: includes/class-wp-event-aggregator-list-table.php:425
 #: includes/class-wp-event-aggregator-list-table.php:626
@@ -441,13 +445,13 @@ msgid "%d Updated"
 msgstr ""
 
 #. translators: %d: Number of events Skipped.
-#: includes/class-wp-event-aggregator-common.php:712
+#: includes/class-wp-event-aggregator-common.php:715
 #, php-format
 msgid "%d Skipped (Already exists)"
 msgstr ""
 
 #. translators: %d: Number of events Skipped.
-#: includes/class-wp-event-aggregator-common.php:716
+#: includes/class-wp-event-aggregator-common.php:719
 #: includes/class-wp-event-aggregator-list-table.php:147
 #: includes/class-wp-event-aggregator-list-table.php:433
 #: includes/class-wp-event-aggregator-list-table.php:634
@@ -455,113 +459,113 @@ msgstr ""
 msgid "%d Skipped (Already exists in Trash)"
 msgstr ""
 
-#: includes/class-wp-event-aggregator-common.php:720
+#: includes/class-wp-event-aggregator-common.php:723
 msgid "errors found"
 msgstr ""
 
-#: includes/class-wp-event-aggregator-common.php:787
+#: includes/class-wp-event-aggregator-common.php:790
 msgid "Once Hourly"
 msgstr ""
 
-#: includes/class-wp-event-aggregator-common.php:790
+#: includes/class-wp-event-aggregator-common.php:793
 msgid "Twice Daily"
 msgstr ""
 
-#: includes/class-wp-event-aggregator-common.php:793
+#: includes/class-wp-event-aggregator-common.php:796
 msgid "Once Daily"
 msgstr ""
 
-#: includes/class-wp-event-aggregator-common.php:796
+#: includes/class-wp-event-aggregator-common.php:799
 msgid "Once Weekly"
 msgstr ""
 
-#: includes/class-wp-event-aggregator-common.php:799
+#: includes/class-wp-event-aggregator-common.php:802
 msgid "Once a Month"
 msgstr ""
 
-#: includes/class-wp-event-aggregator-common.php:866
+#: includes/class-wp-event-aggregator-common.php:869
 msgid "One-time Import"
 msgstr ""
 
-#: includes/class-wp-event-aggregator-common.php:867
+#: includes/class-wp-event-aggregator-common.php:870
 #: includes/class-wp-event-aggregator-list-table.php:194
 msgid "Scheduled Import"
 msgstr ""
 
-#: includes/class-wp-event-aggregator-common.php:922
+#: includes/class-wp-event-aggregator-common.php:925
 #: templates/admin/wp-event-aggregator-settings.php:1230
 msgid "Status"
 msgstr ""
 
-#: includes/class-wp-event-aggregator-common.php:927
+#: includes/class-wp-event-aggregator-common.php:930
 #: templates/admin/wp-event-aggregator-ical-export.php:70
 msgid "Published"
 msgstr ""
 
-#: includes/class-wp-event-aggregator-common.php:930
+#: includes/class-wp-event-aggregator-common.php:933
 #: templates/admin/wp-event-aggregator-ical-export.php:73
 msgid "Pending"
 msgstr ""
 
-#: includes/class-wp-event-aggregator-common.php:933
+#: includes/class-wp-event-aggregator-common.php:936
 #: templates/admin/wp-event-aggregator-ical-export.php:72
 msgid "Draft"
 msgstr ""
 
 #. translators: %s: Settings page URL.
-#: includes/class-wp-event-aggregator-common.php:1038
+#: includes/class-wp-event-aggregator-common.php:1041
 #, php-format
 msgid "The Access Token has been invalidated because the user has changed their password, or Facebook has changed the session for security reasons. Please reauthorize your Facebook account from <strong>WP Event Aggregator</strong> > <strong> <a style=\"text-decoration: none;\" href=\"%s\" target=\"_blank\">Settings</a> </strong>."
 msgstr ""
 
-#: includes/class-wp-event-aggregator-common.php:1055
+#: includes/class-wp-event-aggregator-common.php:1058
 msgid "The current \"WP Event Aggregator Pro\" add-on is not compatible with the Free plugin. Please update to Pro for flawless importing."
 msgstr ""
 
-#: includes/class-wp-event-aggregator-common.php:1069
+#: includes/class-wp-event-aggregator-common.php:1072
 msgid "Available in Pro version."
 msgstr ""
 
-#: includes/class-wp-event-aggregator-common.php:1069
+#: includes/class-wp-event-aggregator-common.php:1072
 #: templates/admin/feed-upgrade-page.php:59
 msgid "Upgrade to PRO"
 msgstr ""
 
-#: includes/class-wp-event-aggregator-common.php:1518
+#: includes/class-wp-event-aggregator-common.php:1521
 msgid "Made with ♥ by the Xylus Themes"
 msgstr ""
 
-#: includes/class-wp-event-aggregator-common.php:1522
+#: includes/class-wp-event-aggregator-common.php:1525
 #: templates/admin/wp-event-aggregator-wizard.php:36
 #: wp-event-aggregator.php:266
 msgid "Docs"
 msgstr ""
 
-#: includes/class-wp-event-aggregator-common.php:1524
+#: includes/class-wp-event-aggregator-common.php:1527
 msgid "Free Plugins"
 msgstr ""
 
-#: includes/class-wp-event-aggregator-common.php:1604
+#: includes/class-wp-event-aggregator-common.php:1607
 msgid "Import Social Events"
 msgstr ""
 
-#: includes/class-wp-event-aggregator-common.php:1606
+#: includes/class-wp-event-aggregator-common.php:1609
 msgid "Event Schema / Structured Data"
 msgstr ""
 
-#: includes/class-wp-event-aggregator-common.php:1607
+#: includes/class-wp-event-aggregator-common.php:1610
 msgid "WP Smart Import : Import any XML File to WordPress"
 msgstr ""
 
-#: includes/class-wp-event-aggregator-common.php:1608
+#: includes/class-wp-event-aggregator-common.php:1611
 msgid "Xylus Events Calendar"
 msgstr ""
 
-#: includes/class-wp-event-aggregator-common.php:1609
+#: includes/class-wp-event-aggregator-common.php:1612
 msgid "XT Feed for LinkedIn"
 msgstr ""
 
-#: includes/class-wp-event-aggregator-common.php:1610
+#: includes/class-wp-event-aggregator-common.php:1613
 msgid "XT Event Widget for Social Events"
 msgstr ""
 
@@ -877,9 +881,9 @@ msgstr ""
 #: includes/class-wp-event-aggregator-eventbrite.php:67
 #: includes/class-wp-event-aggregator-eventbrite.php:80
 #: includes/class-wp-event-aggregator-eventbrite.php:113
-#: includes/class-wp-event-aggregator-eventbrite_api.php:63
-#: includes/class-wp-event-aggregator-eventbrite_api.php:76
-#: includes/class-wp-event-aggregator-eventbrite_api.php:109
+#: includes/class-wp-event-aggregator-eventbrite_api.php:69
+#: includes/class-wp-event-aggregator-eventbrite_api.php:82
+#: includes/class-wp-event-aggregator-eventbrite_api.php:115
 #: includes/class-wp-event-aggregator-tec.php:272
 #: includes/class-wp-event-aggregator-tec.php:429
 msgid "Something went wrong, please try again."
@@ -888,8 +892,8 @@ msgstr ""
 #. translators: %s: The error description after the replacement of 'OAuth token' with 'Private token'.
 #: includes/class-wp-event-aggregator-eventbrite.php:108
 #: includes/class-wp-event-aggregator-eventbrite.php:175
-#: includes/class-wp-event-aggregator-eventbrite_api.php:104
-#: includes/class-wp-event-aggregator-eventbrite_api.php:170
+#: includes/class-wp-event-aggregator-eventbrite_api.php:110
+#: includes/class-wp-event-aggregator-eventbrite_api.php:176
 #, php-format
 msgid "Error: %s"
 msgstr ""
@@ -900,7 +904,7 @@ msgstr ""
 
 #. translators: %s: Eventbrite event ID
 #: includes/class-wp-event-aggregator-eventbrite.php:146
-#: includes/class-wp-event-aggregator-eventbrite_api.php:141
+#: includes/class-wp-event-aggregator-eventbrite_api.php:147
 #, php-format
 msgid "Please provide valid Eventbrite event ID: %s."
 msgstr ""
@@ -908,19 +912,23 @@ msgstr ""
 #. translators: %s: Eventbrite event ID
 #: includes/class-wp-event-aggregator-eventbrite.php:158
 #: includes/class-wp-event-aggregator-eventbrite.php:182
-#: includes/class-wp-event-aggregator-eventbrite_api.php:153
-#: includes/class-wp-event-aggregator-eventbrite_api.php:177
+#: includes/class-wp-event-aggregator-eventbrite_api.php:159
+#: includes/class-wp-event-aggregator-eventbrite_api.php:183
 #, php-format
 msgid "Something went wrong with Eventbrite event ID: %s, please try again."
 msgstr ""
 
-#: includes/class-wp-event-aggregator-eventbrite_api.php:127
+#: includes/class-wp-event-aggregator-eventbrite_api.php:56
+msgid "Please enable Standard API option or provide a valid import source."
+msgstr ""
+
+#: includes/class-wp-event-aggregator-eventbrite_api.php:133
 msgid "Please enable Standard API option to fetch the event."
 msgstr ""
 
 #: includes/class-wp-event-aggregator-facebook.php:65
 #: includes/class-wp-event-aggregator-facebook.php:154
-#: includes/class-wp-event-aggregator-manage-import.php:335
+#: includes/class-wp-event-aggregator-manage-import.php:343
 msgid "Please insert Facebook app ID and app Secret."
 msgstr ""
 
@@ -1098,66 +1106,66 @@ msgstr ""
 msgid "Title"
 msgstr ""
 
-#: includes/class-wp-event-aggregator-manage-import.php:64
+#: includes/class-wp-event-aggregator-manage-import.php:67
 msgid "Please Provide Import origin."
 msgstr ""
 
-#: includes/class-wp-event-aggregator-manage-import.php:70
+#: includes/class-wp-event-aggregator-manage-import.php:73
 msgid "Please provide Import into plugin for Event import."
 msgstr ""
 
-#: includes/class-wp-event-aggregator-manage-import.php:145
+#: includes/class-wp-event-aggregator-manage-import.php:151
 msgid "Import settings has been saved successfully."
 msgstr ""
 
-#: includes/class-wp-event-aggregator-manage-import.php:266
+#: includes/class-wp-event-aggregator-manage-import.php:274
 msgid "Please insert Eventbrite \"Personal OAuth token\" in settings."
 msgstr ""
 
-#: includes/class-wp-event-aggregator-manage-import.php:280
+#: includes/class-wp-event-aggregator-manage-import.php:288
 msgid "Please provide valid Eventbrite event ID."
 msgstr ""
 
-#: includes/class-wp-event-aggregator-manage-import.php:311
+#: includes/class-wp-event-aggregator-manage-import.php:319
 #: includes/class-wp-event-aggregator-meetup.php:67
 msgid "Please provide valid Meetup group URL."
 msgstr ""
 
-#: includes/class-wp-event-aggregator-manage-import.php:375
+#: includes/class-wp-event-aggregator-manage-import.php:383
 msgid "Please upload .ics file"
 msgstr ""
 
-#: includes/class-wp-event-aggregator-manage-import.php:388
+#: includes/class-wp-event-aggregator-manage-import.php:396
 msgid "Nothing to import."
 msgstr ""
 
-#: includes/class-wp-event-aggregator-manage-import.php:405
+#: includes/class-wp-event-aggregator-manage-import.php:413
 msgid "Scheduled import deleted successfully."
 msgstr ""
 
-#: includes/class-wp-event-aggregator-manage-import.php:409
-#: includes/class-wp-event-aggregator-manage-import.php:429
+#: includes/class-wp-event-aggregator-manage-import.php:417
+#: includes/class-wp-event-aggregator-manage-import.php:437
 msgid "Scheduled imports successfully deleted."
 msgstr ""
 
-#: includes/class-wp-event-aggregator-manage-import.php:413
+#: includes/class-wp-event-aggregator-manage-import.php:421
 msgid "Scheduled import has been run successfully."
 msgstr ""
 
-#: includes/class-wp-event-aggregator-manage-import.php:417
-#: includes/class-wp-event-aggregator-manage-import.php:421
+#: includes/class-wp-event-aggregator-manage-import.php:425
+#: includes/class-wp-event-aggregator-manage-import.php:429
 msgid "Import history successfully deleted."
 msgstr ""
 
-#: includes/class-wp-event-aggregator-manage-import.php:425
+#: includes/class-wp-event-aggregator-manage-import.php:433
 msgid "Scheduled import successfully updated."
 msgstr ""
 
-#: includes/class-wp-event-aggregator-manage-import.php:447
+#: includes/class-wp-event-aggregator-manage-import.php:458
 msgid "Google Maps API Key has been saved successfully."
 msgstr ""
 
-#: includes/class-wp-event-aggregator-manage-import.php:449
+#: includes/class-wp-event-aggregator-manage-import.php:460
 msgid "Something went wrong! please try again."
 msgstr ""
 

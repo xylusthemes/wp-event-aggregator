@@ -43,12 +43,18 @@ class WP_Event_Aggregator_Eventbrite_API {
 		$collection_id = isset( $event_data['collection_id'] ) ? $event_data['collection_id'] : '';
 		$import_private_events = isset( $options['private_events'] ) ? $options['private_events'] : 'no';
 
+		$eventbrite_api_url = '';
         if( $using_standard_api === 'yes' ){
 			if( $event_data['import_by'] == 'organizer_id' ){
 				$eventbrite_api_url = 'https://www.eventbrite.com/api/v3/organizers/' . $organizer_id . '/events/?status=live&expand=venue,ticket_availability,organizer,organizer.logo,category';
 			}elseif( $event_data['import_by'] == 'collection_id' ){
 				$eventbrite_api_url = 'https://www.eventbrite.com/api/v3/collections/' . $collection_id . '/events/public/?time_filter=current_future&expand=venue,ticket_availability,organizer,organizer.logo,category';
 			}
+		}
+
+		if ( empty( $eventbrite_api_url ) ) {
+			$wpea_errors[] = __( 'Please enable Standard API option or provide a valid import source.', 'wp-event-aggregator' );
+			return;
 		}
 
 		if( $event_data['import_by'] != 'collection_id' ){
@@ -97,8 +103,8 @@ class WP_Event_Aggregator_Eventbrite_API {
 			return $imported_events;
 
 		}else{
-			if( $eventbrite_events['error'] == 'INVALID_AUTH' ){
-				$error_description =  str_replace( 'OAuth token', 'Private token', $eventbrite_events['error_description'] );
+			if( is_array( $eventbrite_events ) && isset( $eventbrite_events['error'] ) && $eventbrite_events['error'] == 'INVALID_AUTH' ){
+				$error_description = isset( $eventbrite_events['error_description'] ) ? str_replace( 'OAuth token', 'Private token', $eventbrite_events['error_description'] ) : '';
 				$wpea_errors[] = sprintf(
 					// translators: %s: The error description after the replacement of 'OAuth token' with 'Private token'.
 					__( 'Error: %s', 'wp-event-aggregator' ),
@@ -163,8 +169,8 @@ class WP_Event_Aggregator_Eventbrite_API {
 						
 					}else{
 
-						if( $eventbrite_event['error'] == 'INVALID_AUTH' ){
-							$error_description =  str_replace( 'OAuth token', 'Private token', $eventbrite_event['error_description'] );
+						if( is_array( $eventbrite_event ) && isset( $eventbrite_event['error'] ) && $eventbrite_event['error'] == 'INVALID_AUTH' ){
+							$error_description = isset( $eventbrite_event['error_description'] ) ? str_replace( 'OAuth token', 'Private token', $eventbrite_event['error_description'] ) : '';
 							$wpea_errors[] = sprintf(
 								// translators: %s: The error description after the replacement of 'OAuth token' with 'Private token'.
 								__( 'Error: %s', 'wp-event-aggregator' ),

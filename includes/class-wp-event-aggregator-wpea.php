@@ -139,7 +139,7 @@ class WP_Event_Aggregator_WPEA {
 			$ical_categories    = isset( $centralize_array['ical_categories'] ) ? $centralize_array['ical_categories'] : '';
 			if( !empty( $ical_categories ) && $is_import_ical_cat == 'yes' ){
 				$ical_cats      = explode( ',', $ical_categories );
-				$event_cat_ids  = $importevents->common->wepa_create_update_ical_categories( $ical_cats, $this->taxonomy );
+				$event_cat_ids  = $importevents->common->wepa_create_update_ical_categories( $this->taxonomy, $ical_cats );
 				$event_args['event_cats']  = array_merge( $event_args['event_cats'], $event_cat_ids );
 			}
 
@@ -273,8 +273,8 @@ class WP_Event_Aggregator_WPEA {
 			}
 
 			// Venue Deatails
-			$address_1 = isset( $venue_array['address_1'] ) ? $venue_array['address_1'] : '';
-			$venue_array = isset( $centralize_array['location'] ) ? $centralize_array['location'] : array();
+			$venue_array   = isset( $centralize_array['location'] ) ? $centralize_array['location'] : array();
+			$address_1     = isset( $venue_array['address_1'] ) ? $venue_array['address_1'] : '';
 			$venue_name    = isset( $venue_array['name'] ) ? sanitize_text_field( $venue_array['name'] ) : '';
 			$venue_address = isset( $venue_array['full_address'] ) ? sanitize_text_field( $venue_array['full_address'] ) : sanitize_text_field( $address_1 );
 			$venue_city    = isset( $venue_array['city'] ) ? sanitize_text_field( $venue_array['city'] ) : '';

@@ -17,7 +17,7 @@ $wpea_meetup_oauth_key = isset( $wpea_meetup_options['meetup_oauth_key'] ) ? $wp
 $wpea_meetup_oauth_secret = isset( $wpea_meetup_options['meetup_oauth_secret'] ) ? $wpea_meetup_options['meetup_oauth_secret'] : '';
 $wpea_meetup_user_token_options = get_option( 'wpea_muser_token_options', array() );
 $wpea_meetup_meetup_authorized_user = get_option( 'wpea_mauthorized_user', array() );
-$wpea_google_maps_api_key = get_option( 'wpea_google_maps_api_key', array() );
+$wpea_google_maps_api_key = get_option( 'wpea_google_maps_api_key', '' );
 
 if( is_object( $wpea_meetup_meetup_authorized_user ) ){
     $wpea_meetup_meetup_authorized_user = (array)$wpea_meetup_meetup_authorized_user;
@@ -224,7 +224,7 @@ if( is_object( $wpea_meetup_meetup_authorized_user ) ){
                                 $wpea_private_eventbrite_events = isset( $wpea_eventbrite_options['private_events'] ) ? $wpea_eventbrite_options['private_events'] : 'no';
                             ?>
                             <label class="wpea-switch">
-                                <input type="checkbox" <?php if ( $wpea_private_events == 'yes' ) { echo 'checked="checked"'; } if ( $wpea_disable_section ) { echo 'disabled="disabled"'; }  ?>  name="eventbrite[private_events]" value="yes" <?php if( $wpea_private_eventbrite_events == 'yes' ) { echo 'checked="checked"'; } ?> />
+                                <input type="checkbox" <?php if ( $wpea_disable_section ) { echo 'disabled="disabled"'; } ?> name="eventbrite[private_events]" value="yes" <?php if ( $wpea_private_eventbrite_events == 'yes' ) { echo 'checked="checked"'; } ?> />
                                 <span class="wpea-slider"></span>
                             </label>
                             <span class="wpea_small">

@@ -72,13 +72,13 @@ if ( 'yes' === $direct_link ){
                 }
             ?>
         </div>
-        <a class="iee5_buy-tickets" style="color: #fff;text-decoration: none;background-color:<?php echo esc_attr( $accent_color ); ?>" href="<?php echo esc_url( $is_past ? $event_url : $eb_event_url ); ?>" <?php echo esc_attr( $target ); ?> >
+        <a class="iee5_buy-tickets" style="color: #fff;text-decoration: none;background-color:<?php echo esc_attr( $accent_color ); ?>" href="<?php echo esc_url( $is_past ? $event_url : $eb_event_url ); ?>"<?php echo ( 'yes' === $direct_link ) ? ' target="_blank"' : ''; ?>>
             <div >
                 <?php echo esc_html( $is_past ? __( 'View Details', 'wp-event-aggregator' ) : $buy_tickets_text ); ?>
             </div>
         </a>
     </div>
-    <a href="<?php echo esc_url( $event_url ); ?>" <?php echo esc_attr( $target ); ?> class="iee5_event-image" style="position: relative;">
+    <a href="<?php echo esc_url( $event_url ); ?>"<?php echo ( 'yes' === $direct_link ) ? ' target="_blank"' : ''; ?> class="iee5_event-image" style="position: relative;">
 		<?php
 		$is_sold_out = get_post_meta( get_the_ID(), 'wpea_is_sold_out', true );
 		$raw_online  = get_post_meta( get_the_ID(), 'online_event', true );

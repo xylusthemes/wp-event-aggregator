@@ -106,6 +106,25 @@ class WP_Event_Aggregator_Ical {
 
 		$ical_url = str_replace( 'webcal://', 'https://', $ical_url );
 
+		$wp_ua      = 'WordPress/' . $wp_version . '; ' . home_url( '/' );
+		$browser_ua = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/138.0.0.0 Safari/537.36';
+
+		$response = $this->fetch_ical_url( $ical_url, $wp_ua );
+		if ( false === $response ) {
+			$response = $this->fetch_ical_url( $ical_url, $browser_ua );
+		}
+
+		return $response;
+	}
+
+	/**
+	 * Fetch iCal URL content using a specific User-Agent.
+	 *
+	 * @param string $ical_url   The iCal feed URL.
+	 * @param string $user_agent User-Agent header value.
+	 * @return string|false
+	 */
+	protected function fetch_ical_url( $ical_url, $user_agent ) {
 		$ch = curl_init();
 
 		curl_setopt( $ch, CURLOPT_URL, $ical_url );
@@ -115,12 +134,7 @@ class WP_Event_Aggregator_Ical {
 		curl_setopt( $ch, CURLOPT_FOLLOWLOCATION, true );
 		curl_setopt( $ch, CURLOPT_MAXREDIRS, 10 );
 		curl_setopt( $ch, CURLOPT_ENCODING, '' );
-		curl_setopt( $ch, CURLOPT_HTTP_VERSION, CURL_HTTP_VERSION_1_1 );
-		curl_setopt(
-			$ch,
-			CURLOPT_USERAGENT,
-			'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/138.0.0.0 Safari/537.36'
-		);
+		curl_setopt( $ch, CURLOPT_USERAGENT, $user_agent );
 
 		// SSL
 		curl_setopt( $ch, CURLOPT_SSL_VERIFYPEER, false );
@@ -136,7 +150,7 @@ class WP_Event_Aggregator_Ical {
 		$http_code = curl_getinfo( $ch, CURLINFO_HTTP_CODE );
 		curl_close( $ch );
 
-		if ( $http_code !== 200 ) {
+		if ( 200 !== $http_code ) {
 			return false;
 		}
 		return $response;

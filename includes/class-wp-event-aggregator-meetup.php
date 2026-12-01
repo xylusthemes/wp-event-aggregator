@@ -328,7 +328,7 @@ class WP_Event_Aggregator_Meetup {
 		}
 
 		$meetup_group_data = $api->getGroupName( $url_group_slug );
-		$get_group         = $meetup_group_data['data']['groupByUrlname'];
+		$get_group         = isset( $meetup_group_data['data']['groupByUrlname'] ) ? $meetup_group_data['data']['groupByUrlname'] : null;
 					
 		if ( is_array( $get_group ) && ! isset( $get_group['errors'] ) ) {
 			if ( ! empty( $get_group ) && array_key_exists( 'id', $get_group ) ) {
@@ -438,12 +438,19 @@ class WP_Event_Aggregator_Meetup {
 	 * Get UTC offset for given timezone.
 	 */
 	public function get_utc_offset( $timezone = '') {
-		$tz = new DateTimeZone($timezone);
-		$utc_tz = new DateTimeZone('UTC');
-		$now = new DateTime("now", $tz);
-		$utc_now = new DateTime("now", $utc_tz);
-		$offset = ( ( $tz->getOffset($now) - $utc_tz->getOffset($utc_now) ) / 3600 );
-		return $offset;
+		if ( empty( $timezone ) ) {
+			return 0;
+		}
+		try {
+			$tz      = new DateTimeZone( $timezone );
+			$utc_tz  = new DateTimeZone( 'UTC' );
+			$now     = new DateTime( 'now', $tz );
+			$utc_now = new DateTime( 'now', $utc_tz );
+			$offset  = ( ( $tz->getOffset( $now ) - $utc_tz->getOffset( $utc_now ) ) / 3600 );
+			return $offset;
+		} catch ( Exception $e ) {
+			return 0;
+		}
 	}
 
 	/**

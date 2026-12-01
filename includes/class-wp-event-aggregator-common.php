@@ -125,8 +125,11 @@ class WP_Event_Aggregator_Common {
 	 * @return void
 	 */
 	function wpea_render_terms_by_plugin() {
+		if ( ! current_user_can( 'manage_options' ) ) {
+			wp_die( -1 );
+		}
 		global $importevents;
-		$event_plugin  = isset( $_REQUEST['event_plugin'] ) ? esc_attr( sanitize_text_field( wp_unslash( $_REQUEST['event_plugin'] ) ) ) : ''; // phpcs:ignore WordPress.Security.NonceVerification.Recommended
+		$event_plugin  = isset( $_REQUEST['event_plugin'] ) ? sanitize_key( wp_unslash( $_REQUEST['event_plugin'] ) ) : ''; // phpcs:ignore WordPress.Security.NonceVerification.Recommended
 		$taxo_cats = $taxo_tags = array();
 		if( isset( $_REQUEST['taxo_cats'] ) ){ // phpcs:ignore WordPress.Security.NonceVerification.Recommended
 			$texo_cats = isset( $_REQUEST['taxo_cats'] ) ? explode(',', esc_attr( sanitize_text_field( wp_unslash( $_REQUEST['taxo_cats'] ) ) ) ) : ''; // phpcs:ignore WordPress.Security.NonceVerification.Recommended
@@ -139,7 +142,7 @@ class WP_Event_Aggregator_Common {
 		$event_taxonomy = $event_tag_taxonomy = '';
 		$event_taxonomy2 = '';
 
-		if( !empty( $event_plugin ) && !empty( $importevents->$event_plugin ) ){
+		if( !empty( $event_plugin ) && !empty( $importevents->$event_plugin ) && is_object( $importevents->$event_plugin ) && method_exists( $importevents->$event_plugin, 'get_taxonomy' ) ){
 			$event_taxonomy = $importevents->$event_plugin->get_taxonomy();
 		}
 
@@ -556,7 +559,7 @@ class WP_Event_Aggregator_Common {
 		if ( $eventbrite_id > 0 ) {
 			ob_start();
 			if( is_ssl() ){
-				if('1'=== $ticket_model ){
+				if( '1' === $ticket_model && function_exists( 'wpea_model_checkout_markup' ) ){
 					echo wpea_model_checkout_markup($eventbrite_id, $event_id); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped 
 				}else{
 					echo wpea_nonmodel_checkout_markup($eventbrite_id, $event_id); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped 
@@ -992,8 +995,8 @@ class WP_Event_Aggregator_Common {
 		}
 
 		if( isset( $centralize_array['origin'] ) && $centralize_array['origin'] == 'ical' ){
-			// phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared, WordPress.DB.PreparedSQL.NotPrepared, WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.DirectDatabaseQuery.SchemaChange, 	WordPress.DB.PreparedSQLPlaceholders.QuotedSimplePlaceholder
-			$search_query = $wpdb->prepare( "SELECT DISTINCT ".$wpdb->posts.".`ID` FROM ".$wpdb->posts." INNER JOIN ".$wpdb->postmeta." ON ".$wpdb->posts.".`ID` = ".$wpdb->postmeta.".`post_id` WHERE ".$wpdb->posts.".`post_title` = '%s' AND ".$wpdb->posts.".`post_type` = '%s' AND ( ".$wpdb->postmeta.".`meta_key` = '_wpea_starttime_str' AND ".$wpdb->postmeta.".`meta_value` = '%s' ) LIMIT 1", $centralize_array['name'], $post_type, $centralize_array['starttime_local'] );
+			// phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared, WordPress.DB.PreparedSQL.NotPrepared, WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.DirectDatabaseQuery.SchemaChange
+			$search_query = $wpdb->prepare( "SELECT DISTINCT ".$wpdb->posts.".`ID` FROM ".$wpdb->posts." INNER JOIN ".$wpdb->postmeta." ON ".$wpdb->posts.".`ID` = ".$wpdb->postmeta.".`post_id` WHERE ".$wpdb->posts.".`post_title` = %s AND ".$wpdb->posts.".`post_type` = %s AND ( ".$wpdb->postmeta.".`meta_key` = '_wpea_starttime_str' AND ".$wpdb->postmeta.".`meta_value` = %s ) LIMIT 1", $centralize_array['name'], $post_type, $centralize_array['starttime_local'] );
 			$is_exists = $wpdb->get_var( $search_query ); // phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared, WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching 
 			if( $is_exists && is_numeric( $is_exists ) && $is_exists > 0 ){
 				return $is_exists;
@@ -1534,7 +1537,7 @@ class WP_Event_Aggregator_Common {
 								<path fill="currentColor" d="M14 1H1.97C1.44 1 1 1.47 1 2.03V14c0 .56.44 1 .97 1H14a1 1 0 0 0 1-1V2.03C15 1.47 14.53 1 14 1ZM5.22 13H3.16V6.34h2.06V13ZM4.19 5.4a1.2 1.2 0 0 1-1.22-1.18C2.97 3.56 3.5 3 4.19 3c.65 0 1.18.56 1.18 1.22 0 .66-.53 1.19-1.18 1.19ZM13 13h-2.1V9.75C10.9 9 10.9 8 9.85 8c-1.1 0-1.25.84-1.25 1.72V13H6.53V6.34H8.5v.91h.03a2.2 2.2 0 0 1 1.97-1.1c2.1 0 2.5 1.41 2.5 3.2V13Z"></path>
 							</svg>
 						</a>
-						<a href="<?php echo esc_url( 'https://x.com/XylusThemes" target="_blank' ); ?>" target="_blank" >
+						<a href="<?php echo esc_url( 'https://x.com/XylusThemes' ); ?>" target="_blank" >
 							<svg class="wpea-twitter" width="24" height="24" viewBox="0 0 24 24">
 								<circle cx="12" cy="12" r="12" fill="currentColor"></circle>
 								<g>
@@ -1585,9 +1588,9 @@ class WP_Event_Aggregator_Common {
 
 		// Return the counts as an array
 		return [
-			'all'      => intval( $counts->all_posts_count ),
-			'upcoming' => intval( $counts->upcoming_events_count ),
-			'past'     => intval( $counts->past_events_count ),
+			'all'      => $counts ? intval( $counts->all_posts_count ) : 0,
+			'upcoming' => $counts ? intval( $counts->upcoming_events_count ) : 0,
+			'past'     => $counts ? intval( $counts->past_events_count ) : 0,
 		];
 	}
 
@@ -2143,9 +2146,11 @@ function get_wpea_template_part( $slug, $name = '', $template_path = 'wp-event-a
  */
 function wpea_get_inprogress_import(){
 	global $wpdb;
-	$batch_query = "SELECT * FROM {$wpdb->options} WHERE option_name LIKE '%wpea_import_batch_%' ORDER BY option_id ASC";
+	$like = '%' . $wpdb->esc_like( 'wpea_import_batch_' ) . '%';
 	if ( is_multisite() ) {
-		$batch_query = "SELECT * FROM {$wpdb->sitemeta} WHERE meta_key LIKE '%wpea_import_batch_%' ORDER BY meta_id ASC";
+		$batch_query = $wpdb->prepare( "SELECT * FROM {$wpdb->sitemeta} WHERE meta_key LIKE %s ORDER BY meta_id ASC", $like );
+	} else {
+		$batch_query = $wpdb->prepare( "SELECT * FROM {$wpdb->options} WHERE option_name LIKE %s ORDER BY option_id ASC", $like );
 	}
 	$batches = $wpdb->get_results( $batch_query ); // phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared, WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching
 	return $batches;
@@ -2216,7 +2221,7 @@ function wpea_live_check_sold_out_status( $post_id ) {
 		return;
 	}
 
-	$token = isset( $options['eventbrite_oauth_token'] ) ? $options['eventbrite_oauth_token'] : '';
+	$token = isset( $options['oauth_token'] ) ? $options['oauth_token'] : '';
 	if ( empty( $token ) ) {
 		$api_url = 'https://www.eventbrite.com/api/v3/events/' . $eventbrite_id . '/?expand=ticket_availability';
 		$response = wp_remote_get( $api_url, array( 'headers' => array( 'Content-Type' => 'application/json' ) ) );
