@@ -606,6 +606,9 @@ class WP_Event_Aggregator_Admin {
 	 * @return void
 	 */
 	public function wpea_view_import_history_handler() {
+		if ( ! current_user_can( 'manage_options' ) ) {
+			wp_die( esc_html__( 'You do not have permission to view this page.', 'wp-event-aggregator' ) );
+		}
 		if( ! defined( 'IFRAME_REQUEST' ) ){
 		    define( 'IFRAME_REQUEST', true ); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedConstantFound
 		}
@@ -614,7 +617,7 @@ class WP_Event_Aggregator_Admin {
 	    ?>
 	    <div class="wpea-history-modal-wrap">
 	    <?php
-	    if( $history_id > 0){
+	    if( $history_id > 0 && 'wpea_import_history' === get_post_type( $history_id ) ){
 	    	$imported_data = get_post_meta($history_id, 'imported_data', true);
 	    	if(!empty($imported_data)){
 	    		?>

@@ -101,8 +101,8 @@ class WP_Event_Aggregator_Eventbrite {
 			return $imported_events;
 
 		}else{
-			if( $eventbrite_events['error'] == 'INVALID_AUTH' ){
-				$error_description =  str_replace( 'OAuth token', 'Private token', $eventbrite_events['error_description'] );
+			if( is_array( $eventbrite_events ) && isset( $eventbrite_events['error'] ) && $eventbrite_events['error'] == 'INVALID_AUTH' ){
+				$error_description = isset( $eventbrite_events['error_description'] ) ? str_replace( 'OAuth token', 'Private token', $eventbrite_events['error_description'] ) : '';
 				$wpea_errors[] = sprintf(
 					// translators: %s: The error description after the replacement of 'OAuth token' with 'Private token'.
 					__( 'Error: %s', 'wp-event-aggregator' ),
@@ -168,8 +168,8 @@ class WP_Event_Aggregator_Eventbrite {
 						
 					}else{
 
-						if( $eventbrite_event['error'] == 'INVALID_AUTH' ){
-							$error_description =  str_replace( 'OAuth token', 'Private token', $eventbrite_event['error_description'] );
+						if( is_array( $eventbrite_event ) && isset( $eventbrite_event['error'] ) && $eventbrite_event['error'] == 'INVALID_AUTH' ){
+							$error_description = isset( $eventbrite_event['error_description'] ) ? str_replace( 'OAuth token', 'Private token', $eventbrite_event['error_description'] ) : '';
 							$wpea_errors[] = sprintf(
 								// translators: %s: The error description after the replacement of 'OAuth token' with 'Private token'.
 								__( 'Error: %s', 'wp-event-aggregator' ),
@@ -245,7 +245,7 @@ class WP_Event_Aggregator_Eventbrite {
 		$series_id   = isset( $eventbrite_event['series_id'] ) ? $eventbrite_event['series_id'] : '';
 		$event_description = $this->get_eventbrite_event_description( $eventbrite_event['id'], $series_id );
 		$event_url = array_key_exists( 'url', $eventbrite_event ) ? esc_url($eventbrite_event['url']): '';
-		$event_image  = array_key_exists( 'logo', $eventbrite_event ) ? urldecode( $eventbrite_event['logo']['original']['url'] ) : '';
+		$event_image  = isset( $eventbrite_event['logo']['original']['url'] ) ? urldecode( $eventbrite_event['logo']['original']['url'] ) : '';
 		$image = explode( '?s=', $event_image );
 		$image_url = esc_url( urldecode( str_replace('https://img.evbuc.com/', '', $image[0] ) ) );
 		$online_event = ( isset( $eventbrite_event['online_event'] ) && $eventbrite_event['online_event'] ) ? 'yes' : 'no';

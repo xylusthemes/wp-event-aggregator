@@ -330,6 +330,7 @@ class WP_Event_Aggregator{
 			wp_localize_script( 'wpea-ajax-pagi', 'wpea_ajax', array(
 				'ajaxurl'            => admin_url( 'admin-ajax.php' ),
 				'live_check_enabled' => $live_check,
+				'nonce'              => wp_create_nonce( 'wpea_ajax_nonce' ),
 		));
 	}
 

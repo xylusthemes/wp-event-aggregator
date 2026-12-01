@@ -32,13 +32,15 @@ class WP_Event_Aggregator_Meetup_API {
      */
     public function __construct( $api_key = '' ){
         if ( empty( $api_key ) ) {
-            $access_token   = get_option('wpea_muser_token_options', false );
-            $api_key        = get_option('wpea_options', true);
+            $access_token = get_option( 'wpea_muser_token_options', false );
+            $wpea_options = get_option( 'wpea_options', array() );
 
-            if ( ! empty( $access_token ) ) {
+            if ( is_object( $access_token ) && ! empty( $access_token->access_token ) ) {
                 $api_key = $access_token->access_token;
+            } elseif ( is_array( $wpea_options ) && isset( $wpea_options['meetup']['meetup_api_key'] ) ) {
+                $api_key = $wpea_options['meetup']['meetup_api_key'];
             } else {
-                $api_key = $api_key['meetup']['meetup_api_key'];
+                $api_key = '';
             }
         }
         $this->api_key = $api_key;

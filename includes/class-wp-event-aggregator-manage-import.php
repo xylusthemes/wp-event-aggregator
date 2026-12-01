@@ -58,7 +58,10 @@ class WP_Event_Aggregator_Manage_Import {
 		global $wpea_errors; 
 		$event_data = array();
 
-		if ( isset( $_POST['wpea_action'] ) && sanitize_text_field( wp_unslash( $_POST['wpea_action'] ) ) == 'wpea_import_submit' &&  check_admin_referer( 'wpea_import_form_nonce_action', 'wpea_import_form_nonce' ) ) {
+		if ( isset( $_POST['wpea_action'] ) && sanitize_text_field( wp_unslash( $_POST['wpea_action'] ) ) == 'wpea_import_submit' && check_admin_referer( 'wpea_import_form_nonce_action', 'wpea_import_form_nonce' ) ) {
+			if ( ! current_user_can( 'manage_options' ) ) {
+				return;
+			}
 			
 			if( !isset( $_POST['import_origin'] ) || empty( sanitize_text_field( wp_unslash( $_POST['import_origin'] ) ) ) ) {
 				$wpea_errors[] = esc_html__( 'Please Provide Import origin.', 'wp-event-aggregator' );
@@ -111,7 +114,10 @@ class WP_Event_Aggregator_Manage_Import {
 	 */
 	public function handle_import_settings_submit() {
 		global $wpea_errors, $wpea_success_msg;
-		if ( isset( $_POST['wpea_action'] ) && sanitize_text_field( wp_unslash( $_POST['wpea_action'] ) ) == 'wpea_save_settings' &&  check_admin_referer( 'wpea_setting_form_nonce_action', 'wpea_setting_form_nonce' ) ) {
+		if ( isset( $_POST['wpea_action'] ) && sanitize_text_field( wp_unslash( $_POST['wpea_action'] ) ) == 'wpea_save_settings' && check_admin_referer( 'wpea_setting_form_nonce_action', 'wpea_setting_form_nonce' ) ) {
+			if ( ! current_user_can( 'manage_options' ) ) {
+				return;
+			}
 				
 			$existing_options = get_option(WPEA_OPTIONS, array());
 			
@@ -153,7 +159,9 @@ class WP_Event_Aggregator_Manage_Import {
 	 * @since    1.0.0
 	 */
 	public function handle_listtable_oprations() {
-
+		if ( ! current_user_can( 'manage_options' ) ) {
+			return;
+		}
 		global $wpea_success_msg;
 		if ( isset( $_GET['wpea_action'] ) && esc_attr( sanitize_text_field( wp_unslash( $_GET['wpea_action'] ) ) ) == 'wpea_simport_delete' && isset( $_GET['_wpnonce'] ) && wp_verify_nonce( esc_attr( sanitize_text_field( wp_unslash( $_GET['_wpnonce'] ) ) ), 'wpea_delete_import_nonce') ) {
 			$import_id = esc_attr( sanitize_text_field( wp_unslash( $_GET['import_id'] ) ) ); // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotValidated
@@ -262,7 +270,7 @@ class WP_Event_Aggregator_Manage_Import {
 		$import_events = array();
 		$eventbrite_options = wpea_get_import_options('eventbrite');
 		if( ! isset( $eventbrite_options['using_standard_api'] ) || $eventbrite_options['using_standard_api'] !== 'yes' ){
-			if ( ! isset( $eventbrite_options['eventbrite_oauth_token'] ) || $eventbrite_options['eventbrite_oauth_token'] == '' ) {
+			if ( ! isset( $eventbrite_options['oauth_token'] ) || $eventbrite_options['oauth_token'] == '' ) {
 				$wpea_errors[] = esc_html__( 'Please insert Eventbrite "Personal OAuth token" in settings.', 'wp-event-aggregator' );
 				return;
 			}
@@ -440,6 +448,9 @@ class WP_Event_Aggregator_Manage_Import {
 	public function handle_gma_settings_submit() {
 		global $wpea_errors, $wpea_success_msg;
 		if ( isset( $_POST['wpea_gma_action'] ) && 'wpea_save_gma_settings' === sanitize_text_field( wp_unslash( $_POST['wpea_gma_action'] ) ) && check_admin_referer( 'wpea_gma_setting_form_nonce_action', 'wpea_gma_setting_form_nonce' ) ) { // input var okay.
+			if ( ! current_user_can( 'manage_options' ) ) {
+				return;
+			}
 			$gma_option = array();
 			$gma_option['wpea_google_maps_api_key'] = isset( $_POST['wpea_google_maps_api_key'] ) ? esc_attr( sanitize_text_field( wp_unslash( $_POST['wpea_google_maps_api_key'] ) ) ) : ''; // input var okay.
 			$is_update = update_option( 'wpea_google_maps_api_key', $gma_option['wpea_google_maps_api_key'] );

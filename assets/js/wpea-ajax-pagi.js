@@ -16,6 +16,7 @@ jQuery(document).ready(function($){
             dataType: 'json',
             data: {
                 action: 'wpea_load_paged_events',
+                nonce: wpea_ajax.nonce,
                 atts: JSON.stringify(atts),
                 page: nextPage
             },
@@ -74,6 +75,7 @@ function wpea_run_live_sold_out_check($context) {
             dataType: 'json',
             data: {
                 action: 'wpea_check_live_sold_out',
+                nonce: wpea_ajax.nonce,
                 event_ids: event_ids
             },
             success: function(response){

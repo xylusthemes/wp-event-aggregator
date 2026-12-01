@@ -6,9 +6,9 @@ if ( ! defined( 'ABSPATH' ) ) {
  * Template part for displaying dynamic events
  */
 global $importevents;
-$start_date_str      = get_post_meta( get_the_ID(), 'start_ts', true );
-$end_date_str        = get_post_meta( get_the_ID(), 'end_ts', true );
-$start_date_formated = date_i18n( 'F j, Y ', $start_date_str );
+$start_date_str      = (int) get_post_meta( get_the_ID(), 'start_ts', true );
+$end_date_str        = (int) get_post_meta( get_the_ID(), 'end_ts', true );
+$start_date_formated = $start_date_str ? date_i18n( 'F j, Y ', $start_date_str ) : '';
 $event_address       = get_post_meta( get_the_ID(), 'venue_name', true );
 $venue_address       = get_post_meta( get_the_ID(), 'venue_address', true );
 $wpea_event_id       = get_post_meta( get_the_ID(), 'wpea_event_id', true );
@@ -67,16 +67,16 @@ $event_description = wp_trim_words( get_the_excerpt(), 15, '...' );
                 }
             ?>
 
-            <a href="<?php echo esc_url( $event_url ); ?>" <?php echo esc_attr( $target ); ?> >
+            <a href="<?php echo esc_url( $event_url ); ?>"<?php echo ( 'yes' === $direct_link ) ? ' target="_blank"' : ''; ?>>
                 <?php // phpcs:disable PluginCheck.CodeAnalysis.ImageFunctions.NonEnqueuedImage  ?>
                 <img src="<?php echo esc_url( $event_image ); ?>" alt="<?php echo esc_attr( $event_title ); ?>">
             </a>
         </div>
         <div class="iee6_event-info">
             <span class="iee6_event-date" style="color:<?php echo esc_attr( $accent_color ); ?>" >
-                <?php echo esc_attr( date_i18n( 'D j', $start_date_str ) ); ?>
+                <?php echo $start_date_str ? esc_html( date_i18n( 'D j', $start_date_str ) ) : ''; ?>
             </span>
-            <a class="iee6_event-title"  href="<?php echo esc_url( $event_url ); ?>" <?php echo esc_attr( $target ); ?> >
+            <a class="iee6_event-title"  href="<?php echo esc_url( $event_url ); ?>"<?php echo ( 'yes' === $direct_link ) ? ' target="_blank"' : ''; ?>>
                 <div style="color:<?php echo esc_attr( $accent_color ); ?>"  ><?php echo esc_html( $event_title ); ?></div>
             </a>
             <div class="iee6_event-time"  >
@@ -99,7 +99,7 @@ $event_description = wp_trim_words( get_the_excerpt(), 15, '...' );
                 <a class="iee6_buy-btn" href="<?php echo esc_url( $is_past ? $event_url : $eb_event_url ); ?>" style="background-color:<?php echo esc_attr( $accent_color ); ?>"  >
                     <?php echo esc_html( $is_past ? __( 'View Details', 'wp-event-aggregator' ) : $buy_tickets_text ); ?>
                 </a>
-                <a class="iee6_details-btn" href="<?php echo esc_url( $event_url ); ?>" <?php echo esc_attr( $target ); ?> ><?php esc_html_e( 'View details', 'wp-event-aggregator' ); ?></a>
+                <a class="iee6_details-btn" href="<?php echo esc_url( $event_url ); ?>"<?php echo ( 'yes' === $direct_link ) ? ' target="_blank"' : ''; ?>><?php esc_html_e( 'View details', 'wp-event-aggregator' ); ?></a>
             </div>
         </div>
     </div>

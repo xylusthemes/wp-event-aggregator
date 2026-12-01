@@ -231,7 +231,7 @@ class WP_Event_Aggregator_Facebook {
 					$access_token_response = wp_remote_get( $access_token_url );
 					$access_token_response_body = wp_remote_retrieve_body( $access_token_response );
 					$access_token_data = json_decode( $access_token_response_body );
-					if( !isset( $access_token_data->error ) && $access_token_data->data->is_valid == 1 ){
+					if( is_object( $access_token_data ) && !isset( $access_token_data->error ) && isset( $access_token_data->data->is_valid ) && $access_token_data->data->is_valid == 1 ){
 						$access_token = $user_access_token;
 					}else{
 						$wpea_user_token_options['authorize_status'] = 0;
@@ -341,12 +341,12 @@ class WP_Event_Aggregator_Facebook {
 		$post_title = isset( $facebook_event->name ) ? $facebook_event->name : '';
 		$post_description = isset( $facebook_event->description ) ? $facebook_event->description : '';
 		
-		$start_time = isset( $facebook_event->start_time ) ? strtotime( $importevents->common->convert_datetime_to_db_datetime( $facebook_event->start_time ) ) : gmdate( 'Y-m-d H:i:s');
+		$start_time = isset( $facebook_event->start_time ) ? strtotime( $importevents->common->convert_datetime_to_db_datetime( $facebook_event->start_time ) ) : time();
 		$end_time = isset( $facebook_event->end_time ) ? strtotime( $importevents->common->convert_datetime_to_db_datetime( $facebook_event->end_time ) ) : $start_time;
 
 		$ticket_uri = isset( $facebook_event->ticket_uri ) ? esc_url( $facebook_event->ticket_uri ) : 'https://www.facebook.com/events/'.$facebook_id;
 		//$ticket_uri = isset( $facebook_event->ticket_uri ) ? esc_url( $facebook_event->ticket_uri ) : '';
-		$timezone = $this->get_utc_offset( $facebook_event->start_time );
+		$timezone = isset( $facebook_event->start_time ) ? $this->get_utc_offset( $facebook_event->start_time ) : '';
 		$timezone_name = isset( $facebook_event->timezone ) ? $facebook_event->timezone : $timezone;
 		$cover_image = isset( $facebook_event->cover->source ) ? $importevents->common->clean_url( esc_url( $facebook_event->cover->source ) ) : '';
 		$category      = isset( $facebook_event->category ) ? $facebook_event->category : '';
@@ -486,7 +486,7 @@ class WP_Event_Aggregator_Facebook {
 			return $event_location;
 		}
 
-		$event_venue = $facebook_event->place;
+		$event_venue = isset( $facebook_event->place ) ? $facebook_event->place : null;
 		$event_location = array(
 			'ID'           => isset( $facebook_event->place->id ) ? $facebook_event->place->id : '',
 			'name'         => isset( $event_venue->name ) ? $event_venue->name : '',
