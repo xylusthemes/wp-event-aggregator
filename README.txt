@@ -4,8 +4,8 @@ Donate link: http://xylusthemes.com
 Tags: event importer, event calendar, eventbrite event, facebook event, ical import
 Requires at least: 5.0
 Requires PHP: 7.4
-Tested up to: 7.1
-Stable tag: 1.9.4
+Tested up to: 7.2
+Stable tag: 1.9.5
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -327,9 +327,22 @@ Yes. The plugin is actively maintained and tested with the latest WordPress and 
 
 == Changelog ==
 
+= 1.9.5 =
+* ADDED: Meetup past events import with configurable past events limit.
+* ADDED: Meetup tags and category synchronization support.
+* ADDED: Eventbrite live sold-out status and structured content support.
+* ADDED: Two new event archive layouts (Layout 5 and Layout 6).
+* ADDED: Five new single event details page layouts (Layouts 2 to 6) (Pro).
+* ADDED: Facebook "My Pages" import dropdown and past events import setting.
+* IMPROVEMENTS: Standardized event metadata and AJAX pagination handling.
+* IMPROVEMENTS: Updated plugin admin GUI across dashboard, settings, import, shortcode, and support pages.
+* IMPROVEMENTS: Updated Meetup public GraphQL API endpoint for improved reliability.
+* SECURITY: Strengthened AJAX nonce verification, admin capability checks, and input/SQL sanitization.
+* IMPROVEMENTS: Support for WP 7.2
+
 = 1.9.4 =
 * IMPROVEMENTS: Added Classic Editor compatibility to preserve original description formatting.
-* IMPROVEMENTS: Strengthened OAuth security and state verification for Facebook and Meetup.
+* IMPROVEMENTS: Strengthened OAuth security and state verification for Facebook and Meetup. Reported by Hacksparr0w.
 * SECURITY: Added strict capability checks across authorization endpoints.
 
 = 1.9.3 =
