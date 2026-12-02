@@ -5,7 +5,7 @@ Tags: event importer, event calendar, eventbrite event, facebook event, ical imp
 Requires at least: 5.0
 Requires PHP: 7.4
 Tested up to: 7.2
-Stable tag: 1.9.5
+Stable tag: 1.9.6
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -31,9 +31,9 @@ Don't want to clutter your database? No problem! Our new **Event Feed** feature 
 * Import events into WordPress from Facebook, Eventbrite, Meetup, iCal, and ICS
 * One-time or scheduled automatic event imports
 * Stand-alone event management or integration with popular event calendar plugins
-* Import Facebook events via API or iCal/ICS feeds
-* Import Eventbrite events by Event ID, Organizer ID, Collection ID, or account connection (**[Pro][1]**)
-* Import Meetup events using Meetup group URLs (OAuth & GraphQL supported)
+* Import Facebook events via API (including "My Pages" selection, event category import, and past events import **[Pro][1]**) or iCal/ICS feeds
+* Import Eventbrite events using Standard API (no private token required) or personal OAuth token — by Event ID, Organizer ID, Collection ID, or account connection (**[Pro][1]**), with automatic categories, tags, structured content, and live sold-out status check
+* Import Meetup events using Meetup group URLs (No-Auth public GraphQL API & OAuth supported), including past events import with configurable limit and automatic Meetup categories & tags synchronization
 * Import Google, Outlook, and Apple Calendar events using iCal URLs or .ics files
 * Import events from CSV, XML, and JSON files (**[Pro][1]**)
 * Import multiple events at once using multiple Event IDs (**[Pro][1]**)
@@ -50,8 +50,10 @@ Don't want to clutter your database? No problem! Our new **Event Feed** feature 
 * Default featured image support for events without images
 * Built-in event management system
 * AJAX-based pagination for event listings
-* Responsive event list and grid layouts
+* Responsive event list and grid archive layouts (Styles 1–6)
+* Multiple single event details page layouts (Layouts 2–6 **[Pro][1]**)
 * Grid layouts for shortcode, Gutenberg, Elementor, and WPBakery
+* Pre-configured default import settings enabled on fresh activation for instant Eventbrite and Meetup imports
 * Upcoming Events widget (**[Pro][1]**)
 * Elementor Upcoming Events widget (**[Pro][1]**)
 * Google Maps API support for event locations
@@ -62,11 +64,13 @@ Don't want to clutter your database? No problem! Our new **Event Feed** feature 
 
 == Pro Features ==
 
+* Live Event Feed (display events without importing locally)
 * Upcoming Events widget
 * Elementor Upcoming Events widget
+* Multiple single event details page layouts (Layouts 2–6)
 * Grid layout for event listings
 * Scheduled automatic imports
-* Advanced Facebook, Eventbrite, and iCal import options
+* Advanced Facebook, Eventbrite, and iCal import options (including Facebook past events import)
 * Multiple Event IDs import
 * Priority support
 
@@ -168,9 +172,12 @@ You can display events using the built-in shortcode:
 
 Examples:
 
+`[wp_events ajaxpagi="yes"]`
+`[wp_events layout="style3"]`
 `[wp_events col="3" posts_per_page="12"]`
 `[wp_events category="cat1,cat2"]`
-`[wp_events col="2" posts_per_page="12" category="cat1,cat2" past_events="yes" order="desc"]`
+`[wp_events next_event_text="Next Events" previous_event_text="Previous Events"]`
+`[wp_events col="2" posts_per_page="12" category="cat1,cat2" past_events="yes" order="desc" orderby="post_title" start_date="YYYY-MM-DD" end_date="YYYY-MM-DD"]`
 
 
 == Get Started Today ==
@@ -327,6 +334,10 @@ Yes. The plugin is actively maintained and tested with the latest WordPress and 
 
 == Changelog ==
 
+= 1.9.6 =
+* SECURITY: Fixed shortcode injection vulnerability in AJAX event pagination.
+* IMPROVEMENTS: Enabled default Eventbrite, Meetup, and Facebook import settings on fresh install.
+
 = 1.9.5 =
 * ADDED: Meetup past events import with configurable past events limit.
 * ADDED: Meetup tags and category synchronization support.
@@ -342,7 +353,7 @@ Yes. The plugin is actively maintained and tested with the latest WordPress and 
 
 = 1.9.4 =
 * IMPROVEMENTS: Added Classic Editor compatibility to preserve original description formatting.
-* IMPROVEMENTS: Strengthened OAuth security and state verification for Facebook and Meetup. Reported by Hacksparr0w.
+* IMPROVEMENTS: Strengthened OAuth security and state verification for Facebook and Meetup. Reported by Robert Bou Poveda (aka Hacksparr0w).
 * SECURITY: Added strict capability checks across authorization endpoints.
 
 = 1.9.3 =
