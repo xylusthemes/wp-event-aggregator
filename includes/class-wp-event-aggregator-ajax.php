@@ -66,20 +66,44 @@ class WP_Event_Aggregator_Ajax {
 			wp_send_json_error( 'Invalid params' );
 		}
 
+		$allowed_atts = array(
+			'paged',
+			'posts_per_page',
+			'col',
+			'ajaxpagi',
+			'past_events',
+			'layout',
+			'order',
+			'orderby',
+			'category',
+			'start_date',
+			'end_date',
+			'group_id',
+			'next_event_text',
+			'previous_event_text',
+			'display_sold_out',
+			'display_online',
+		);
+
 		$atts = array();
 		foreach ( $raw_atts as $key => $val ) {
 			$clean_key = sanitize_key( $key );
-			if ( '' !== $clean_key && is_scalar( $val ) ) {
+			if ( '' !== $clean_key && in_array( $clean_key, $allowed_atts, true ) && is_scalar( $val ) ) {
 				$atts[ $clean_key ] = sanitize_text_field( (string) $val );
 			}
 		}
 		$atts['paged'] = max( 1, absint( $_POST['page'] ) );
 
-		$attr_str = '';
-		foreach ( $atts as $key => $val ) {
-			$attr_str .= ' ' . $key . '="' . esc_attr( $val ) . '"';
+		if ( ! shortcode_exists( 'wp_events' ) ) {
+			wp_send_json_error( 'Events listing unavailable' );
 		}
-		$html = do_shortcode( '[wp_events' . $attr_str . ']' );
+
+		$wpea_instance = function_exists( 'wpea_run_wp_event_aggregator' ) ? wpea_run_wp_event_aggregator() : null;
+		if ( empty( $wpea_instance ) || empty( $wpea_instance->cpt ) || ! method_exists( $wpea_instance->cpt, 'wp_events_archive' ) ) {
+			wp_send_json_error( 'Events handler unavailable' );
+		}
+
+		$html = $wpea_instance->cpt->wp_events_archive( $atts );
 
 		wp_send_json_success( $html );
 	}
