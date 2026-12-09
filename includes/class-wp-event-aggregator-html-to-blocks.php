@@ -24,6 +24,10 @@ class WP_Event_Aggregator_Html_To_Blocks {
 	 * @return string       Gutenberg block markup.
 	 */
 	public function convert( string $html ): string {
+		if ( function_exists( 'wp_kses_post' ) ) {
+			$html = wp_kses_post( $html );
+		}
+
 		if ( empty( trim( $html ) ) ) {
 			return '';
 		}
@@ -119,7 +123,7 @@ class WP_Event_Aggregator_Html_To_Blocks {
 		foreach ( $node->childNodes as $child ) {
 			$html .= $dom->saveHTML( $child );
 		}
-		return $html;
+		return function_exists( 'wp_kses_post' ) ? wp_kses_post( $html ) : $html;
 	}
 
 	/**
@@ -402,6 +406,7 @@ class WP_Event_Aggregator_Html_To_Blocks {
 					$li_content .= $dom->saveHTML( $li_child );
 				}
 			}
+			$li_content = function_exists( 'wp_kses_post' ) ? wp_kses_post( $li_content ) : $li_content;
 			$items[] = trim( $li_content );
 		}
 
@@ -424,7 +429,7 @@ class WP_Event_Aggregator_Html_To_Blocks {
 	 * @return string
 	 */
 	private function image_block( DOMNode $node ): string {
-		$src = esc_url( $node->getAttribute( 'src' ) );
+		$src = esc_url( $node->getAttribute( 'src' ), array( 'http', 'https' ) );
 		if ( ! $src ) {
 			return '';
 		}
@@ -459,7 +464,7 @@ class WP_Event_Aggregator_Html_To_Blocks {
 			}
 			$child_tag = strtolower( $child->nodeName );
 			if ( $child_tag === 'img' ) {
-				$src = esc_url( $child->getAttribute( 'src' ) );
+				$src = esc_url( $child->getAttribute( 'src' ), array( 'http', 'https' ) );
 				$alt = esc_attr( $child->getAttribute( 'alt' ) );
 			} elseif ( $child_tag === 'figcaption' ) {
 				$caption = trim( $this->get_inner_html( $child, $dom ) );
@@ -532,6 +537,9 @@ class WP_Event_Aggregator_Html_To_Blocks {
 	 * @return string
 	 */
 	private function table_block( string $raw_html ): string {
+		if ( function_exists( 'wp_kses_post' ) ) {
+			$raw_html = wp_kses_post( $raw_html );
+		}
 		return "<!-- wp:table -->\n<figure class=\"wp-block-table\">{$raw_html}</figure>\n<!-- /wp:table -->\n\n";
 	}
 
@@ -544,6 +552,9 @@ class WP_Event_Aggregator_Html_To_Blocks {
 	 * @return string
 	 */
 	private function freeform_block( string $html ): string {
+		if ( function_exists( 'wp_kses_post' ) ) {
+			$html = wp_kses_post( $html );
+		}
 		return "<!-- wp:html -->\n{$html}\n<!-- /wp:html -->\n";
 	}
 
@@ -569,7 +580,12 @@ class WP_Event_Aggregator_Html_To_Blocks {
 		$provider_slug = $this->detect_embed_provider( $src );
 
 		// core/embed expects the WATCH url, not the embed url.
-		$watch_url = $this->embed_url_to_watch_url( $src, $provider_slug );
+		$watch_url = esc_url( $this->embed_url_to_watch_url( $src, $provider_slug ), array( 'http', 'https' ) );
+		if ( empty( $watch_url ) ) {
+			return '';
+		}
+
+		$provider_slug = esc_attr( $provider_slug );
 
 		$attrs = wp_json_encode( [
 			'url'              => $watch_url,
@@ -658,7 +674,10 @@ class WP_Event_Aggregator_Html_To_Blocks {
 		if ( ! $src ) {
 			return '';
 		}
-		$src = esc_url( $src );
+		$src = esc_url( $src, array( 'http', 'https' ) );
+		if ( ! $src ) {
+			return '';
+		}
 		return "<!-- wp:video -->\n<figure class=\"wp-block-video\"><video controls src=\"{$src}\"></video></figure>\n<!-- /wp:video -->\n\n";
 	}
 
@@ -680,7 +699,10 @@ class WP_Event_Aggregator_Html_To_Blocks {
 		if ( ! $src ) {
 			return '';
 		}
-		$src = esc_url( $src );
+		$src = esc_url( $src, array( 'http', 'https' ) );
+		if ( ! $src ) {
+			return '';
+		}
 		return "<!-- wp:audio -->\n<figure class=\"wp-block-audio\"><audio controls src=\"{$src}\"></audio></figure>\n<!-- /wp:audio -->\n\n";
 	}
 
@@ -694,6 +716,11 @@ class WP_Event_Aggregator_Html_To_Blocks {
 	 * @return string
 	 */
 	private function embed_block_from_url( string $url, string $provider_slug ): string {
+		$url = esc_url( $url, array( 'http', 'https' ) );
+		if ( empty( $url ) ) {
+			return '';
+		}
+		$provider_slug = esc_attr( $provider_slug );
 		$attrs = wp_json_encode( [
 			'url'              => $url,
 			'type'             => 'video',

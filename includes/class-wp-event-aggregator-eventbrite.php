@@ -243,7 +243,7 @@ class WP_Event_Aggregator_Eventbrite {
 		$timezone = isset( $eventbrite_event['start']['timezone'] ) ? $eventbrite_event['start']['timezone']:'';
 		$event_name = isset( $eventbrite_event['name']['text']) ? sanitize_text_field( $eventbrite_event['name']['text'] ) : '';
 		$series_id   = isset( $eventbrite_event['series_id'] ) ? $eventbrite_event['series_id'] : '';
-		$event_description = $this->get_eventbrite_event_description( $eventbrite_event['id'], $series_id );
+		$event_description = wp_kses_post( $this->get_eventbrite_event_description( $eventbrite_event['id'], $series_id ) );
 		$event_url = array_key_exists( 'url', $eventbrite_event ) ? esc_url($eventbrite_event['url']): '';
 		$event_image  = isset( $eventbrite_event['logo']['original']['url'] ) ? urldecode( $eventbrite_event['logo']['original']['url'] ) : '';
 		$image = explode( '?s=', $event_image );

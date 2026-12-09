@@ -95,8 +95,8 @@ class WP_Event_Aggregator_EventPrime {
 		}
 
 		$origin_event_id  = $centralize_array['ID'];
-		$post_title       = isset( $centralize_array['name'] ) ? convert_chars( stripslashes( $centralize_array['name'] ) ) : '';
-		$post_description = isset( $centralize_array['description'] ) ? wpautop( convert_chars( stripslashes( $centralize_array['description'] ) ) ) : '';
+		$post_title       = isset( $centralize_array['name'] ) ? sanitize_text_field( convert_chars( stripslashes( $centralize_array['name'] ) ) ) : '';
+		$post_description = isset( $centralize_array['description'] ) ? wp_kses_post( wpautop( convert_chars( stripslashes( $centralize_array['description'] ) ) ) ) : '';
 		$start_time       = $centralize_array['starttime_local'];
 		$end_time         = $centralize_array['endtime_local'];
 		$ticket_uri       = $centralize_array['url'];

@@ -91,8 +91,8 @@ class WP_Event_Aggregator_Aioec {
 		}
 
 		$origin_event_id = $centralize_array['ID'];
-		$post_title = isset( $centralize_array['name'] ) ? $centralize_array['name'] : '';
-		$post_description = isset( $centralize_array['description'] ) ? $centralize_array['description'] : '';
+		$post_title = isset( $centralize_array['name'] ) ? sanitize_text_field( $centralize_array['name'] ) : '';
+		$post_description = isset( $centralize_array['description'] ) ? wp_kses_post( $centralize_array['description'] ) : '';
 		$timezone_name = 'UTC';
 		if( isset( $centralize_array['timezone_name'] ) && !empty( $centralize_array['timezone_name'] ) ){
 			$timezone_name = $centralize_array['timezone_name'];

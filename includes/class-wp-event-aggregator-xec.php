@@ -135,11 +135,11 @@ class WP_Event_Aggregator_XEC {
 	public function create_event( $centralize_array = array(), $formated_args = array(), $event_args = array() ) {
 		global $importevents ,$wpdb;
 	
-		$event_title   = isset( $centralize_array['name'] ) ? $centralize_array['name'] : '';
-		$event_content = isset( $centralize_array['description'] ) ? $centralize_array['description'] : '';
+		$event_title   = isset( $centralize_array['name'] ) ? sanitize_text_field( $centralize_array['name'] ) : '';
+		$event_content = isset( $centralize_array['description'] ) ? wp_kses_post( $centralize_array['description'] ) : '';
 		$event_status  = $formated_args['post_status'];
 		$event_author  = $formated_args['post_author'];
-		$event_content = $importevents->common->convert_description( $event_content );
+		$event_content = wp_kses_post( $importevents->common->convert_description( $event_content ) );
 		
 		$xec_event     = array(
 			'post_title'   => $event_title,
@@ -234,11 +234,11 @@ class WP_Event_Aggregator_XEC {
 	public function update_event( $event_id, $centralize_array, $formated_args = array(), $event_args = array() ) {
 		global $importevents, $wpdb;
 
-		$event_title   = isset( $centralize_array['name'] ) ? $centralize_array['name'] : '';
-		$event_content = isset( $centralize_array['description'] ) ? $centralize_array['description'] : '';
+		$event_title   = isset( $centralize_array['name'] ) ? sanitize_text_field( $centralize_array['name'] ) : '';
+		$event_content = isset( $centralize_array['description'] ) ? wp_kses_post( $centralize_array['description'] ) : '';
 		$event_status  = $formated_args['post_status'];
 		$event_author  = $formated_args['post_author'];
-		$event_content = $importevents->common->convert_description( $event_content );
+		$event_content = wp_kses_post( $importevents->common->convert_description( $event_content ) );
 		
 		$xec_event     = array(
 			'ID'           => $event_id,

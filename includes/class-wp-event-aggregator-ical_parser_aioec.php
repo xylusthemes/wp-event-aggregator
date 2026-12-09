@@ -187,8 +187,8 @@ class WP_Event_Aggregator_Ical_Parser_AIOEC {
 		global $importevents;
 		
 		$is_recurrence_event = $event->getProperty( 'X-RECURRENCE' );
-		$post_title = str_replace('\n', ' ', $event->getProperty( 'SUMMARY' ) );
-		$post_description = str_replace('\n', '<br/>', $event->getProperty( 'DESCRIPTION' ) );
+		$post_title = sanitize_text_field( str_replace( '\n', ' ', $event->getProperty( 'SUMMARY' ) ) );
+		$post_description = wp_kses_post( str_replace( '\n', '<br/>', $event->getProperty( 'DESCRIPTION' ) ) );
 		$uid = $this->generate_uid_for_ical_event( $event );
 		$uid_old = $this->generate_uid_for_ical_event_old_support( $event );
 		$url = $event->getProperty( 'URL' );
@@ -366,7 +366,7 @@ class WP_Event_Aggregator_Ical_Parser_AIOEC {
 		}
 
 		$post_description = $importevents->common->wpea_remove_facebook_link_in_event_description( $post_description, $uid );
-		$post_description = $importevents->common->wpea_convert_text_to_hyperlink( $post_description );
+		$post_description = wp_kses_post( $importevents->common->wpea_convert_text_to_hyperlink( $post_description ) );
 		
 		$xt_event = array(
 			'origin'          => 'ical',

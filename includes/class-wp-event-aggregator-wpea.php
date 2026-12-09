@@ -89,8 +89,8 @@ class WP_Event_Aggregator_WPEA {
 		}
 
 		$origin_event_id = $centralize_array['ID'];
-		$post_title = isset( $centralize_array['name'] ) ? $centralize_array['name'] : '';
-		$post_description = isset( $centralize_array['description'] ) ? $centralize_array['description'] : '';
+		$post_title = isset( $centralize_array['name'] ) ? sanitize_text_field( $centralize_array['name'] ) : '';
+		$post_description = isset( $centralize_array['description'] ) ? wp_kses_post( $centralize_array['description'] ) : '';
 		$start_time = $centralize_array['starttime_local'];
 		$end_time = $centralize_array['endtime_local'];
 		$ticket_uri = $centralize_array['url'];
@@ -98,9 +98,10 @@ class WP_Event_Aggregator_WPEA {
 		$timezone     = isset( $centralize_array['timezone'] ) ? sanitize_text_field(  $centralize_array['timezone'] ) : '';
 		$timezone_name = isset( $centralize_array['timezone_name'] ) ? sanitize_text_field(  $centralize_array['timezone_name'] ) : '';
 		$post_description = $importevents->common->convert_description( $post_description );
-		if ( isset( $importevents->htmltoblock ) ) {
+		if ( isset( $importevents->htmltoblock ) && false === strpos( $post_description, '<!-- wp:' ) ) {
 			$post_description = $importevents->htmltoblock->convert( $post_description );
 		}
+		$post_description = wp_kses_post( $post_description );
 
 		$emeventdata = array(
 			'post_title'  => $post_title,

@@ -93,7 +93,7 @@ if ( ! empty( $wpea_event_categories ) ) {
 			</div>
 			<div class="wpea_event_detail_style2">
 				<h2 class="wpea_event_title_style2">
-					<a style="color:<?php echo esc_attr( $wpea_accent_color ); ?>" href="<?php echo esc_url( $wpea_event_url ); ?>"><?php the_title(); ?></a>
+					<a style="color:<?php echo esc_attr( $wpea_accent_color ); ?>" href="<?php echo esc_url( $wpea_event_url ); ?>"><?php echo esc_html( get_the_title() ); ?></a>
 				</h2>
 				<div class="wpea_event_location_time">
 					<div class="wpea_event_time">
