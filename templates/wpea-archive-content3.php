@@ -56,7 +56,7 @@ if ( 'yes' === $direct_link ){
                     <span class="wpea-fw-bold wpea-mt-0 wpea-mb-5 " ><?php echo esc_attr( date_i18n( 'd', $wpea_start_date_str ) ); ?></span>
                 </div>
                 <div class="wpea-w-75 wpea-text-limit wpea-fw-bold" >
-                    <a class="wpea-text-deco" style="color:<?php echo esc_attr( $wpea_accent_color ); ?>;" href="<?php echo esc_url( $wpea_event_url ); ?>" <?php echo esc_attr( $wpea_target ); ?> ><span class="wpea-card-title wpea-mb-1" ><?php the_title(); ?></span></a>
+                    <a class="wpea-text-deco" style="color:<?php echo esc_attr( $wpea_accent_color ); ?>;" href="<?php echo esc_url( $wpea_event_url ); ?>" <?php echo esc_attr( $wpea_target ); ?> ><span class="wpea-card-title wpea-mb-1" ><?php echo esc_html( get_the_title() ); ?></span></a>
                 </div>
             </div>
             <div class="wpea-h-60">

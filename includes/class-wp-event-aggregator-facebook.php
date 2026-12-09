@@ -338,8 +338,8 @@ class WP_Event_Aggregator_Facebook {
 		$utc_offset = '';
 
 		$facebook_id = $facebook_event->id;
-		$post_title = isset( $facebook_event->name ) ? $facebook_event->name : '';
-		$post_description = isset( $facebook_event->description ) ? $facebook_event->description : '';
+		$post_title = isset( $facebook_event->name ) ? sanitize_text_field( $facebook_event->name ) : '';
+		$post_description = isset( $facebook_event->description ) ? wp_kses_post( $facebook_event->description ) : '';
 		
 		$start_time = isset( $facebook_event->start_time ) ? strtotime( $importevents->common->convert_datetime_to_db_datetime( $facebook_event->start_time ) ) : time();
 		$end_time = isset( $facebook_event->end_time ) ? strtotime( $importevents->common->convert_datetime_to_db_datetime( $facebook_event->end_time ) ) : $start_time;
@@ -373,7 +373,7 @@ class WP_Event_Aggregator_Facebook {
 			$is_online = '0';
 		}
 
-		$post_description = $importevents->common->wpea_convert_text_to_hyperlink( $post_description );
+		$post_description = wp_kses_post( $importevents->common->wpea_convert_text_to_hyperlink( $post_description ) );
 
 		$xt_event = array(
 			'origin'          => 'facebook',

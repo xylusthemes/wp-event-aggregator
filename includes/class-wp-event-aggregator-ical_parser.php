@@ -201,8 +201,8 @@ class WP_Event_Aggregator_Ical_Parser {
 		}
 		global $importevents;
 		
-		$post_title = str_replace('\n', ' ', $event->getSummary() );
-		$post_description = str_replace('\n', '<br/>', $event->getDescription() );
+		$post_title = sanitize_text_field( str_replace( '\n', ' ', $event->getSummary() ) );
+		$post_description = wp_kses_post( str_replace( '\n', '<br/>', $event->getDescription() ) );
 		$uid = $this->generate_uid_for_ical_event( $event );
 		$uid_old = $this->generate_uid_for_ical_event_old_support( $event );
 		$url = $event->getUrl();
@@ -353,8 +353,6 @@ class WP_Event_Aggregator_Ical_Parser {
 			$timezone_name = $cwt_start['timezone_name'];
 			$start_time    = strtotime( $cwt_start['date_format'] );
 			$end_time      = strtotime( $cwt_end['date_format'] );
-		}else{
-			$post_description = $importevents->common->wpea_convert_text_to_hyperlink( $post_description );
 		}
 
 		

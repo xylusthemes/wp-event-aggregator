@@ -137,8 +137,8 @@ class WP_Event_Aggregator_TEC {
 		// Create event using TEC advanced functions.
 		global $importevents ,$wpdb;
 	
-		$event_title   = isset( $centralize_array['name'] ) ? $centralize_array['name'] : '';
-		$event_content = isset( $centralize_array['description'] ) ? $centralize_array['description'] : '';
+		$event_title   = isset( $centralize_array['name'] ) ? sanitize_text_field( $centralize_array['name'] ) : '';
+		$event_content = isset( $centralize_array['description'] ) ? wp_kses_post( $centralize_array['description'] ) : '';
 		$event_status  = $formated_args['post_status'];
 		$event_author  = $formated_args['post_author'];
 		
@@ -288,8 +288,8 @@ class WP_Event_Aggregator_TEC {
 		// Update event using TEC advanced functions.
 		global $importevents, $wpdb;
 
-		$event_title   = isset( $centralize_array['name'] ) ? $centralize_array['name'] : '';
-		$event_content = isset( $centralize_array['description'] ) ? $centralize_array['description'] : '';
+		$event_title   = isset( $centralize_array['name'] ) ? sanitize_text_field( $centralize_array['name'] ) : '';
+		$event_content = isset( $centralize_array['description'] ) ? wp_kses_post( $centralize_array['description'] ) : '';
 		$event_status  = $formated_args['post_status'];
 		$event_author  = $formated_args['post_author'];
 		

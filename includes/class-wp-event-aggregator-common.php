@@ -45,6 +45,8 @@ class WP_Event_Aggregator_Common {
 			require_once ABSPATH . 'wp-admin/includes/plugin.php';
 		}
 
+		$post_description = wp_kses_post( (string) $post_description );
+
 		if ( is_plugin_active( 'classic-editor/classic-editor.php' ) ) {
 			return $post_description;
 		}
@@ -770,6 +772,13 @@ class WP_Event_Aggregator_Common {
 		global $importevents;
 		$import_result = array();
 		$event_import_into = isset( $event_args['import_into'] ) ?  $event_args['import_into'] : 'tec';
+
+		if ( isset( $centralize_array['name'] ) ) {
+			$centralize_array['name'] = sanitize_text_field( (string) $centralize_array['name'] );
+		}
+		if ( isset( $centralize_array['description'] ) ) {
+			$centralize_array['description'] = wp_kses_post( (string) $centralize_array['description'] );
+		}
 
 		if( !empty( $event_import_into ) && !empty( $importevents->$event_import_into ) ){
 			$import_result = $importevents->$event_import_into->import_event( $centralize_array, $event_args );

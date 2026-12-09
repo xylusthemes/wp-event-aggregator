@@ -53,7 +53,7 @@ if ( 'yes' === $direct_link ){
             ?>
         </div>
         <h3 class="iee5_event-title" >
-            <?php the_title(); ?>
+            <?php echo esc_html( get_the_title() ); ?>
         </h3>
         <div class="iee5_event-location">
             <svg version="1.1" xmlns="http://www.w3.org/2000/svg" x="0px" y="0px" viewBox="0 0 48 64" xml:space="preserve" class="iee5_eventbrite-item-location-icon" style="fill:<?php echo esc_attr( $accent_color ); ?>">

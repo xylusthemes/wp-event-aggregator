@@ -181,6 +181,7 @@ class WP_Event_Aggregator_Meetup {
 		}
 
 		$parsedown         = new ParsedownWpea();
+		$parsedown->setSafeMode( true );
 		$start             = isset( $meetup_event['dateTime'] ) ? $meetup_event['dateTime'] : ''; 
 		$end               = isset( $meetup_event['endTime'] ) ? $meetup_event['endTime'] : '';
 		$timezone          = $this->wpea_get_timezone_from_datetime( $start );
@@ -189,7 +190,7 @@ class WP_Event_Aggregator_Meetup {
 		$event_name        = isset( $meetup_event['title']) ? sanitize_text_field( $meetup_event['title'] ) : '';
 		$event_url         = isset( $meetup_event['eventUrl'] ) ? $meetup_event['eventUrl'] : '';
 		$image_url         = isset( $meetup_event['featuredEventPhoto']['highResUrl'] ) ? $meetup_event['featuredEventPhoto']['highResUrl'] : '';
-		$event_description = isset( $meetup_event['description'] ) ? $parsedown->text($meetup_event['description']) : '';
+		$event_description = isset( $meetup_event['description'] ) ? wp_kses_post( $parsedown->text( $meetup_event['description'] ) ) : '';
 		$shortDescription  = isset( $meetup_event['shortDescription'] ) ? $meetup_event['shortDescription'] : '';
 		$status            = isset( $meetup_event['status'] ) ? $meetup_event['status'] : '';
 		$isOnline          = isset( $meetup_event['eventType'] ) ? $meetup_event['eventType'] : '';

@@ -57,7 +57,7 @@ if ( 'yes' === $direct_link ){
             
             <div class="event_desc">
                 <a class="wpea-text-deco" style="color:<?php echo esc_attr( $wpea_accent_color ); ?>;" href="<?php echo esc_url( $wpea_event_url ); ?>" <?php echo esc_attr( $wpea_target ); ?> >
-                    <?php the_title( '<div class="event_title">', '</div>' ); ?>
+                    <div class="event_title"><?php echo esc_html( get_the_title() ); ?></div>
                 </a>
 
                 <?php 

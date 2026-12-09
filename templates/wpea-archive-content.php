@@ -75,7 +75,7 @@ if ('yes' === $direct_link) {
 				</div>
 				<div class="event_desc">
 					<a href="<?php echo esc_url( $wpea_event_source_url ); ?>" <?php echo esc_attr( $wpea_target ); ?> rel="bookmark">
-					<?php the_title( '<div class="event_title">','</div>' ); ?>
+					<div class="event_title"><?php echo esc_html( get_the_title() ); ?></div>
 					</a>
 					<?php if( $wpea_event_address != '' ){ ?>
 						<div class="event_address"><i class="fa fa-map-marker"></i>  <?php echo esc_attr( $wpea_event_address ); ?></div>
