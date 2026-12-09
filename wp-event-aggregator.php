@@ -386,5 +386,24 @@ function wpea_activate_wp_event_aggregator() {
 	$importevents->cpt->register_event_post_type();
 	flush_rewrite_rules();	
 	add_option( 'wpea_plugin_activated', true );
+
+	if ( false === get_option( WPEA_OPTIONS ) ) {
+		$default_options = array(
+			'eventbrite' => array(
+				'using_standard_api'   => 'yes',
+				'eventbritre_category' => 'yes',
+				'eventbritre_tags'     => 'yes',
+			),
+			'meetup'     => array(
+				'using_public_api' => 'yes',
+				'import_category'  => 'yes',
+				'import_tags'      => 'yes',
+			),
+			'facebook'   => array(
+				'import_fb_event_cats' => 'yes',
+			),
+		);
+		add_option( WPEA_OPTIONS, $default_options );
+	}
 }
 register_activation_hook( __FILE__, 'wpea_activate_wp_event_aggregator' );

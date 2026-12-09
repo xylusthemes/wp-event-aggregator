@@ -864,17 +864,17 @@ msgstr ""
 msgid "Event Origin"
 msgstr ""
 
-#: includes/class-wp-event-aggregator-cpt.php:943
+#: includes/class-wp-event-aggregator-cpt.php:949
 #: templates/admin/wp-event-aggregator-settings.php:1187
 msgid "Next Events"
 msgstr ""
 
-#: includes/class-wp-event-aggregator-cpt.php:944
+#: includes/class-wp-event-aggregator-cpt.php:950
 #: templates/admin/wp-event-aggregator-settings.php:1196
 msgid "Previous Events"
 msgstr ""
 
-#: includes/class-wp-event-aggregator-cpt.php:1017
+#: includes/class-wp-event-aggregator-cpt.php:1023
 msgid "No Events are found."
 msgstr ""
 

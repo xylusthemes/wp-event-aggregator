@@ -653,6 +653,12 @@ class WP_Event_Aggregator_Cpt {
 		/* yes/no flags */
 		$atts['ajaxpagi']    = (isset($atts['ajaxpagi']) && $atts['ajaxpagi'] === 'yes') ? 'yes' : 'no';
 		$atts['past_events'] = (isset($atts['past_events']) && ($atts['past_events'] === 'yes' || $atts['past_events'] === true)) ? 'yes' : '';
+		if ( isset( $atts['display_sold_out'] ) ) {
+			$atts['display_sold_out'] = ( 'no' === $atts['display_sold_out'] ) ? 'no' : 'yes';
+		}
+		if ( isset( $atts['display_online'] ) ) {
+			$atts['display_online'] = in_array( $atts['display_online'], array( 'yes', 'no' ), true ) ? $atts['display_online'] : '';
+		}
 
 		/* layout whitelist */
 		$allowed_layouts = array( 'style1', 'style2', 'style3', 'style4', 'style5', 'style6' );
