@@ -5,7 +5,7 @@ Tags: event importer, event calendar, eventbrite event, facebook event, ical imp
 Requires at least: 5.0
 Requires PHP: 7.4
 Tested up to: 7.2
-Stable tag: 1.9.6
+Stable tag: 1.9.7
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -333,6 +333,9 @@ Yes. The plugin is actively maintained and tested with the latest WordPress and 
 17. **Integration: File Importer  (Pro)** – Advanced import capabilities via CSV, XML, or JSON files.
 
 == Changelog ==
+
+= 1.9.7 =
+* SECURITY: Fixed stored XSS vulnerability in imported event titles, descriptions, and archive templates.
 
 = 1.9.6 =
 * SECURITY: Fixed shortcode injection vulnerability in AJAX event pagination.
