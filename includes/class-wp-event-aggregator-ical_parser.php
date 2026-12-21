@@ -215,8 +215,9 @@ class WP_Event_Aggregator_Ical_Parser {
 		$start = $event->getDtstart();
 		$end   = $event->getDtend();
 
-		if ( empty( $end ) ) {
-			$end = $start;
+		$has_end = ! empty( $end );
+		if ( ! $has_end ) {
+			$end = clone $start;
 		}
 
 		// Check if all day event.
@@ -251,7 +252,10 @@ class WP_Event_Aggregator_Ical_Parser {
 		}*/
 
 		if ( true === $is_all_day ) {
-			$end->modify( '-1 day' );
+			// Only an explicit all-day DTEND is exclusive. Without it, use the start day.
+			if ( $has_end ) {
+				$end->modify( '-1 day' );
+			}
             $end->setTime( 23, 59, 59 );
 		}
 
